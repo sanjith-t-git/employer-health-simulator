@@ -38,6 +38,10 @@
 - **No medical trend**, since it affects every option. Discounting is optional.
 - **Corrections before results:** wellness participation and GLP-1 persistence ranges did not match their sources. Added the DPP placebo rate (11.0 per 100 person-years) after reading the abstract.
 - **Headline:** nothing reliably saves within 5 years. GLP-1 uptake (assumed) is the biggest driver.
+- **Review fixes:**
+  - Wellness effect = inverse-variance pool of BJ's and Illinois (-$261, CI -$1,268 to +$746), not BJ's alone, which had made wellness look best.
+  - Gym and coaching benefits depend on the workforce's inactive share (participants less often inactive, assumed) and cost level.
+  - Break-even is measured on the average path, not per run.
 
 ## Rebuild
     python3 -m venv .venv && .venv/bin/pip install -r requirements.txt

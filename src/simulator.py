@@ -19,7 +19,18 @@ class P:
     group: str
 
 
+def pooled_wellness():
+    """Inverse-variance pool of the two randomized estimates of the effect of participating, $ per participant per year.
+    BJ's (Health Aff 2021, Exhibit 3): -457.54 (-1,656 to 741). Illinois (QJE 2019, Table IV col 1): +17.7 (SE 79.0) $ per month."""
+    b1, se1 = -457.54, (741 + 1656) / 3.92
+    b2, se2 = 17.7 * 12, 79.0 * 12
+    w1, w2 = 1 / se1 ** 2, 1 / se2 ** 2
+    b = (w1 * b1 + w2 * b2) / (w1 + w2); se = (w1 + w2) ** -0.5
+    return b - 1.96 * se, b, b + 1.96 * se
+
+
 def params(const, wf):
+    wl, wm, wh = pooled_wellness()
     d = const["diabetes_excess"]; ceiling = 730 * 120.92 / 117.8      # Step 5 doubly robust ceiling, 2024 -> 2025 $
     return [
         # shared
@@ -31,16 +42,19 @@ def params(const, wf):
         # wellness program (trial evidence)
         P("well_part", "Wellness program participation", .30, .40, .56, "share", "sourced high; low and middle assumed", "Illinois 56% of study joiners completed screening (QJE 2019); real uptake likely lower", "Wellness program"),
         P("well_cost", "Wellness program cost per participant per year", 200, 271, 400, "$", "sourced middle; range assumed", "Illinois study: $271 per participant (QJE 2019)", "Wellness program"),
-        P("well_effect", "Medical spending change per participant", -1656, -458, 741, "$ per year", "sourced", "BJ's trial, effect of participating, 3 years, 95% CI (Health Aff 2021)", "Wellness program"),
+        P("well_effect", "Medical spending change per participant", wl, wm, wh, "$ per year", "modeled from sourced",
+          "Pool of both randomized trials' effect of participating: BJ's -$458 (Health Aff 2021) and Illinois +$212 (QJE 2019); neither significant; 95% CI", "Wellness program"),
         # gym subsidy and coaching
         P("gym_part", "Gym subsidy participation", .10, .20, .35, "share", "assumed", "No source", "Gym subsidy"),
         P("gym_cost", "Gym subsidy per participant per year", 240, 360, 600, "$", "assumed", "No source ($20-50 a month)", "Gym subsidy"),
-        P("gym_new", "Participants who become newly active", .10, .25, .40, "share", "assumed", "No source; most users were already active (Illinois selection finding)", "Gym subsidy"),
+        P("part_inactive", "Inactive share among program participants, relative to the workforce", .4, .6, .8, "x", "assumed",
+          "No source for the size; Illinois found participants were healthier and more active than non-participants", "Gym subsidy / coaching"),
+        P("gym_new", "Inactive gym participants who become active", .20, .35, .50, "share", "assumed", "No source", "Gym subsidy"),
         P("coach_part", "Coaching participation", .05, .12, .25, "share", "assumed", "No source", "Coaching"),
         P("coach_cost", "Coaching cost per participant per year", 600, 1200, 2400, "$", "assumed", "No source", "Coaching"),
-        P("coach_new", "Coaching participants who become newly active", .25, .45, .65, "share", "assumed", "No source", "Coaching"),
+        P("coach_new", "Inactive coaching participants who become active", .40, .60, .80, "share", "assumed", "No source", "Coaching"),
         P("active_effect", "Medical spending change from becoming active", -ceiling, -ceiling / 2, 0, "$ per year", "modeled ceiling; range assumed",
-          "Step 5: doubly robust -$730 (2024 $), treated as the largest plausible effect", "Gym subsidy / coaching"),
+          "Step 5: doubly robust -$730 (2024 $), treated as the largest plausible effect; scaled by this workforce's cost level", "Gym subsidy / coaching"),
         # diabetes prevention
         P("dpp_prediab", "Share of eligible (BMI 25+, no diabetes) with prediabetes", .30, .38, .45, "share", "assumed", "No source gathered", "Diabetes prevention"),
         P("dpp_enroll", "Enrollment among people with prediabetes", .038, .10, .391, "share", "sourced range",
@@ -112,7 +126,8 @@ def run(strategy, wf, v, years=5, discount=0.0, nonmedical=False, rng=None, stoc
         for t in range(Y):
             part = _binom(rng, np.full(R, N), v[pk], stochastic)
             prog[:, t] = part * v[ck]
-            eff = v["well_effect"] if nk is None else v[nk] * v["active_effect"]
+            # gym/coaching: only inactive participants can become newly active; the dollar effect scales with the workforce's cost level
+            eff = v["well_effect"] if nk is None else (1 - wf.get("active", .5)) * v["part_inactive"] * v[nk] * v["active_effect"] * wf.get("cost_ratio", 1)
             # first year: half a year of effect on average (people join during the year) - assumed
             med[:, t] = part * eff * v["plan_share"] * (.5 if t == 0 else 1)
             if nonmedical: nonmed[:, t] = -part * v["sick_days_well"] * v["day_value"]
@@ -172,8 +187,10 @@ def summarize(res, wf, years=(1, 3, 5)):
                          prob_saves=(c < 0).mean(), pepm=c.mean() / N / (12 * y),
                          program=np.cumsum(res["program"], 1)[:, y - 1].mean(), drug=np.cumsum(res["drug"], 1)[:, y - 1].mean(),
                          medical=np.cumsum(res["medical"], 1)[:, y - 1].mean(), nonmedical=np.cumsum(res["nonmedical"], 1)[:, y - 1].mean()))
-    be = np.argmax(cum < 0, axis=1).astype(float) + 1; be[~(cum < 0).any(axis=1)] = np.nan
-    return pd.DataFrame(rows), dict(share_break_even=float(np.isfinite(be).mean()), median_break_even=float(np.nanmedian(be)) if np.isfinite(be).any() else None)
+    # break-even of the average path: first year from which the average cumulative result stays below zero
+    m = cum.mean(0); below = m < 0; stays = np.flip(np.cumprod(np.flip(below)))
+    year = int(np.argmax(stays) + 1) if stays.any() else None
+    return pd.DataFrame(rows), dict(break_even_year=year, prob_saves_final=float((cum[:, -1] < 0).mean()))
 
 
 def tornado(strategy, wf, ps, years=5, discount=0.0, nonmedical=False, delay=1, fixed=None):

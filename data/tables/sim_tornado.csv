@@ -1,18 +1,18 @@
 preset,strategy,expected_5yr,key,label,status,at_low,at_high,swing
-Young tech company,Wellness program,-46934.8,well_effect,Medical spending change per participant,sourced,-736791.4,643497.6,1380289.1
-Young tech company,Wellness program,-46934.8,well_cost,Wellness program cost per participant per year,sourced middle; range assumed,-103734.8,56265.2,160000.0
-Young tech company,Wellness program,-46934.8,plan_share,Share of medical spending the plan pays,measured middle; range assumed,-20561.3,-73308.3,52747.0
-Young tech company,Wellness program,-46934.8,well_part,Wellness program participation,sourced high; low and middle assumed,-35201.1,-65708.8,30507.6
-Young tech company,Gym subsidy,117031.4,gym_part,Gym subsidy participation,assumed,58515.7,204805.0,146289.3
-Young tech company,Gym subsidy,117031.4,gym_cost,Gym subsidy per participant per year,assumed,69031.4,213031.4,144000.0
-Young tech company,Gym subsidy,117031.4,active_effect,Medical spending change from becoming active,modeled ceiling; range assumed,90062.9,144000.0,53937.1
-Young tech company,Gym subsidy,117031.4,gym_new,Participants who become newly active,assumed,133212.6,100850.3,32362.3
-Young tech company,Gym subsidy,117031.4,plan_share,Share of medical spending the plan pays,measured middle; range assumed,119728.3,114334.6,5393.7
-Young tech company,Coaching or trainer,258874.0,coach_cost,Coaching cost per participant per year,assumed,114874.0,546874.0,432000.0
-Young tech company,Coaching or trainer,258874.0,coach_part,Coaching participation,assumed,107864.1,539320.7,431456.6
-Young tech company,Coaching or trainer,258874.0,active_effect,Medical spending change from becoming active,modeled ceiling; range assumed,229747.9,288000.0,58252.1
-Young tech company,Coaching or trainer,258874.0,coach_new,Coaching participants who become newly active,assumed,271818.9,245929.0,25889.8
-Young tech company,Coaching or trainer,258874.0,plan_share,Share of medical spending the plan pays,measured middle; range assumed,261786.6,255961.4,5825.2
+Young tech company,Wellness program,66676.0,well_effect,Medical spending change per participant,modeled from sourced,-513287.3,646639.3,1159926.6
+Young tech company,Wellness program,66676.0,well_cost,Wellness program cost per participant per year,sourced middle; range assumed,9876.0,169876.0,160000.0
+Young tech company,Wellness program,66676.0,well_part,Wellness program participation,sourced high; low and middle assumed,50007.0,93346.4,43339.4
+Young tech company,Wellness program,66676.0,plan_share,Share of medical spending the plan pays,measured middle; range assumed,81688.4,51663.6,30024.8
+Young tech company,Gym subsidy,135946.7,gym_part,Gym subsidy participation,assumed,67973.4,237906.8,169933.4
+Young tech company,Gym subsidy,135946.7,gym_cost,Gym subsidy per participant per year,assumed,87946.7,231946.7,144000.0
+Young tech company,Gym subsidy,135946.7,active_effect,Medical spending change from becoming active,modeled ceiling; range assumed,127893.5,144000.0,16106.5
+Young tech company,Gym subsidy,135946.7,gym_new,Inactive gym participants who become active,assumed,139398.1,132495.3,6902.8
+Young tech company,Gym subsidy,135946.7,part_inactive,"Inactive share among program participants, relative to the workforce",assumed,138631.2,133262.3,5368.8
+Young tech company,Coaching or trainer,279716.6,coach_part,Coaching participation,assumed,116548.6,582743.0,466194.4
+Young tech company,Coaching or trainer,279716.6,coach_cost,Coaching cost per participant per year,assumed,135716.6,567716.6,432000.0
+Young tech company,Coaching or trainer,279716.6,active_effect,Medical spending change from becoming active,modeled ceiling; range assumed,271433.3,288000.0,16566.7
+Young tech company,Coaching or trainer,279716.6,part_inactive,"Inactive share among program participants, relative to the workforce",assumed,282477.8,276955.5,5522.2
+Young tech company,Coaching or trainer,279716.6,coach_new,Inactive coaching participants who become active,assumed,282477.8,276955.5,5522.2
 Young tech company,Diabetes prevention program,2087.7,dpp_rr,Reduction in new diabetes,sourced,4696.5,-5999.6,10696.0
 Young tech company,Diabetes prevention program,2087.7,dpp_incidence,New diabetes per year without the program,sourced high; low and middle assumed,5609.5,-3782.1,9391.7
 Young tech company,Diabetes prevention program,2087.7,dpp_cost,Program cost per enrollee (once),sourced range,-1740.0,5915.4,7655.4
@@ -43,20 +43,20 @@ Young tech company,Mix: diabetes prevention + GLP-1 higher-risk,145936.2,glp_pri
 Young tech company,Mix: diabetes prevention + GLP-1 higher-risk,145936.2,glp_persist1,Still on drug after year 1,sourced range; middle assumed,122498.8,169543.5,47044.7
 Young tech company,Mix: diabetes prevention + GLP-1 higher-risk,145936.2,glp_offset,Medical spending change per person-year on drug,sourced range; middle assumed,121024.2,156676.0,35651.8
 Young tech company,Mix: diabetes prevention + GLP-1 higher-risk,145936.2,glp_stop_frac,Share of a year paid for people who stop,assumed,132362.8,159509.6,27146.8
-Older manufacturer,Wellness program,-93869.7,well_effect,Medical spending change per participant,sourced,-1473582.9,1286995.2,2760578.1
-Older manufacturer,Wellness program,-93869.7,well_cost,Wellness program cost per participant per year,sourced middle; range assumed,-207469.7,112530.3,320000.0
-Older manufacturer,Wellness program,-93869.7,plan_share,Share of medical spending the plan pays,measured middle; range assumed,-41122.7,-146616.6,105493.9
-Older manufacturer,Wellness program,-93869.7,well_part,Wellness program participation,sourced high; low and middle assumed,-70402.2,-131417.5,61015.3
-Older manufacturer,Gym subsidy,234062.9,gym_part,Gym subsidy participation,assumed,117031.4,409610.0,292578.6
-Older manufacturer,Gym subsidy,234062.9,gym_cost,Gym subsidy per participant per year,assumed,138062.9,426062.9,288000.0
-Older manufacturer,Gym subsidy,234062.9,active_effect,Medical spending change from becoming active,modeled ceiling; range assumed,180125.8,288000.0,107874.2
-Older manufacturer,Gym subsidy,234062.9,gym_new,Participants who become newly active,assumed,266425.2,201700.6,64724.5
-Older manufacturer,Gym subsidy,234062.9,plan_share,Share of medical spending the plan pays,measured middle; range assumed,239456.6,228669.2,10787.4
-Older manufacturer,Coaching or trainer,517747.9,coach_cost,Coaching cost per participant per year,assumed,229747.9,1093747.9,864000.0
-Older manufacturer,Coaching or trainer,517747.9,coach_part,Coaching participation,assumed,215728.3,1078641.5,862913.2
-Older manufacturer,Coaching or trainer,517747.9,active_effect,Medical spending change from becoming active,modeled ceiling; range assumed,459495.8,576000.0,116504.2
-Older manufacturer,Coaching or trainer,517747.9,coach_new,Coaching participants who become newly active,assumed,543637.7,491858.1,51779.6
-Older manufacturer,Coaching or trainer,517747.9,plan_share,Share of medical spending the plan pays,measured middle; range assumed,523573.1,511922.7,11650.4
+Older manufacturer,Wellness program,133352.1,well_effect,Medical spending change per participant,modeled from sourced,-1026574.5,1293278.6,2319853.1
+Older manufacturer,Wellness program,133352.1,well_cost,Wellness program cost per participant per year,sourced middle; range assumed,19752.1,339752.1,320000.0
+Older manufacturer,Wellness program,133352.1,well_part,Wellness program participation,sourced high; low and middle assumed,100014.0,186692.9,86678.8
+Older manufacturer,Wellness program,133352.1,plan_share,Share of medical spending the plan pays,measured middle; range assumed,163376.8,103327.3,60049.6
+Older manufacturer,Gym subsidy,264400.0,gym_part,Gym subsidy participation,assumed,132200.0,462700.1,330500.1
+Older manufacturer,Gym subsidy,264400.0,gym_cost,Gym subsidy per participant per year,assumed,168400.0,456400.0,288000.0
+Older manufacturer,Gym subsidy,264400.0,active_effect,Medical spending change from becoming active,modeled ceiling; range assumed,240800.1,288000.0,47199.9
+Older manufacturer,Gym subsidy,264400.0,gym_new,Inactive gym participants who become active,assumed,274514.3,254285.8,20228.5
+Older manufacturer,Gym subsidy,264400.0,part_inactive,"Inactive share among program participants, relative to the workforce",assumed,272266.7,256533.4,15733.3
+Older manufacturer,Coaching or trainer,551725.8,coach_part,Coaching participation,assumed,229885.7,1149428.7,919542.9
+Older manufacturer,Coaching or trainer,551725.8,coach_cost,Coaching cost per participant per year,assumed,263725.8,1127725.8,864000.0
+Older manufacturer,Coaching or trainer,551725.8,active_effect,Medical spending change from becoming active,modeled ceiling; range assumed,527451.5,576000.0,48548.5
+Older manufacturer,Coaching or trainer,551725.8,part_inactive,"Inactive share among program participants, relative to the workforce",assumed,559817.2,543634.3,16182.8
+Older manufacturer,Coaching or trainer,551725.8,coach_new,Inactive coaching participants who become active,assumed,559817.2,543634.3,16182.8
 Older manufacturer,Diabetes prevention program,3330.8,dpp_rr,Reduction in new diabetes,sourced,9851.0,-16881.8,26732.8
 Older manufacturer,Diabetes prevention program,3330.8,dpp_incidence,New diabetes per year without the program,sourced high; low and middle assumed,12133.0,-11339.6,23472.7
 Older manufacturer,Diabetes prevention program,3330.8,diab_new_factor,New cases cost this share of the average case,assumed,9198.9,-8405.6,17604.5
@@ -87,20 +87,20 @@ Older manufacturer,Mix: diabetes prevention + GLP-1 higher-risk,462055.0,glp_pri
 Older manufacturer,Mix: diabetes prevention + GLP-1 higher-risk,462055.0,glp_persist1,Still on drug after year 1,sourced range; middle assumed,385830.8,538831.5,153000.7
 Older manufacturer,Mix: diabetes prevention + GLP-1 higher-risk,462055.0,glp_offset,Medical spending change per person-year on drug,sourced range; middle assumed,378891.0,497907.6,119016.6
 Older manufacturer,Mix: diabetes prevention + GLP-1 higher-risk,462055.0,glp_stop_frac,Share of a year paid for people who stop,assumed,419841.5,504268.5,84426.9
-Texas mixed workforce,Wellness program,-117337.1,well_effect,Medical spending change per participant,sourced,-1841978.6,1608744.0,3450722.6
-Texas mixed workforce,Wellness program,-117337.1,well_cost,Wellness program cost per participant per year,sourced middle; range assumed,-259337.1,140662.9,400000.0
-Texas mixed workforce,Wellness program,-117337.1,plan_share,Share of medical spending the plan pays,measured middle; range assumed,-51403.4,-183270.8,131867.4
-Texas mixed workforce,Wellness program,-117337.1,well_part,Wellness program participation,sourced high; low and middle assumed,-88002.8,-164271.9,76269.1
-Texas mixed workforce,Gym subsidy,292578.6,gym_part,Gym subsidy participation,assumed,146289.3,512012.6,365723.3
-Texas mixed workforce,Gym subsidy,292578.6,gym_cost,Gym subsidy per participant per year,assumed,172578.6,532578.6,360000.0
-Texas mixed workforce,Gym subsidy,292578.6,active_effect,Medical spending change from becoming active,modeled ceiling; range assumed,225157.2,360000.0,134842.8
-Texas mixed workforce,Gym subsidy,292578.6,gym_new,Participants who become newly active,assumed,333031.4,252125.8,80905.7
-Texas mixed workforce,Gym subsidy,292578.6,plan_share,Share of medical spending the plan pays,measured middle; range assumed,299320.7,285836.5,13484.3
-Texas mixed workforce,Coaching or trainer,647184.9,coach_cost,Coaching cost per participant per year,assumed,287184.9,1367184.9,1080000.0
-Texas mixed workforce,Coaching or trainer,647184.9,coach_part,Coaching participation,assumed,269660.4,1348301.9,1078641.5
-Texas mixed workforce,Coaching or trainer,647184.9,active_effect,Medical spending change from becoming active,modeled ceiling; range assumed,574369.8,720000.0,145630.2
-Texas mixed workforce,Coaching or trainer,647184.9,coach_new,Coaching participants who become newly active,assumed,679547.2,614822.6,64724.5
-Texas mixed workforce,Coaching or trainer,647184.9,plan_share,Share of medical spending the plan pays,measured middle; range assumed,654466.4,639903.4,14563.0
+Texas mixed workforce,Wellness program,166690.1,well_effect,Medical spending change per participant,modeled from sourced,-1283218.1,1616598.3,2899816.4
+Texas mixed workforce,Wellness program,166690.1,well_cost,Wellness program cost per participant per year,sourced middle; range assumed,24690.1,424690.1,400000.0
+Texas mixed workforce,Wellness program,166690.1,well_part,Wellness program participation,sourced high; low and middle assumed,125017.5,233366.1,108348.5
+Texas mixed workforce,Wellness program,166690.1,plan_share,Share of medical spending the plan pays,measured middle; range assumed,204221.1,129159.1,75062.0
+Texas mixed workforce,Gym subsidy,333391.4,gym_part,Gym subsidy participation,assumed,166695.7,583435.0,416739.3
+Texas mixed workforce,Gym subsidy,333391.4,gym_cost,Gym subsidy per participant per year,assumed,213391.4,573391.4,360000.0
+Texas mixed workforce,Gym subsidy,333391.4,active_effect,Medical spending change from becoming active,modeled ceiling; range assumed,306782.9,360000.0,53217.1
+Texas mixed workforce,Gym subsidy,333391.4,gym_new,Inactive gym participants who become active,assumed,344795.1,321987.8,22807.3
+Texas mixed workforce,Gym subsidy,333391.4,part_inactive,"Inactive share among program participants, relative to the workforce",assumed,342261.0,324521.9,17739.0
+Texas mixed workforce,Coaching or trainer,692631.2,coach_part,Coaching participation,assumed,288596.3,1442981.7,1154385.3
+Texas mixed workforce,Coaching or trainer,692631.2,coach_cost,Coaching cost per participant per year,assumed,332631.2,1412631.2,1080000.0
+Texas mixed workforce,Coaching or trainer,692631.2,active_effect,Medical spending change from becoming active,modeled ceiling; range assumed,665262.4,720000.0,54737.6
+Texas mixed workforce,Coaching or trainer,692631.2,part_inactive,"Inactive share among program participants, relative to the workforce",assumed,701754.1,683508.3,18245.9
+Texas mixed workforce,Coaching or trainer,692631.2,coach_new,Inactive coaching participants who become active,assumed,701754.1,683508.3,18245.9
 Texas mixed workforce,Diabetes prevention program,7588.8,dpp_rr,Reduction in new diabetes,sourced,13927.4,-12060.8,25988.2
 Texas mixed workforce,Diabetes prevention program,7588.8,dpp_incidence,New diabetes per year without the program,sourced high; low and middle assumed,16145.9,-6673.0,22818.9
 Texas mixed workforce,Diabetes prevention program,7588.8,dpp_cost,Program cost per enrollee (once),sourced range,-2766.1,17943.7,20709.9
