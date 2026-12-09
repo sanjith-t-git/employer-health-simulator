@@ -1,0 +1,18 @@
+{
+ "cost_level_factor": 1.1419352194466694,
+ "cost_level_note": "Model predictions x (1/0.899, latest test year actual/predicted) x price index 2025/2024",
+ "diabetes_excess": {
+  "low": 6469.078914926045,
+  "mid": 7496.474725279755,
+  "high": 8654.246469827172,
+  "multiplier": 2.2179730953701835,
+  "note": "Tweedie GLM on MEPS panels 18-28 adjusting for age, sex, BMI band; 95% bootstrap CI"
+ },
+ "plan_paid_share": 0.7997781117285329,
+ "donors": 6176,
+ "donor_panels": [
+  "P23",
+  "P25",
+  "P27"
+ ]
+}
