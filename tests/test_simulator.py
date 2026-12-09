@@ -61,3 +61,16 @@ def test_monte_carlo_mean_close_to_expected():
 def test_tornado_pins_fixed_inputs():
     ps = S.params(CONST, WF); _, t = S.tornado("GLP-1: all eligible", WF, ps, fixed={"glp_price": 6000})
     assert "glp_price" not in set(t.key)
+
+
+def test_gym_depends_on_workforce_activity_and_cost():
+    v = mid()
+    a = S.run("Gym subsidy", {**WF, "active": .3, "cost_ratio": 1.2}, v, stochastic=False)["medical"].sum()
+    b = S.run("Gym subsidy", {**WF, "active": .7, "cost_ratio": .8}, v, stochastic=False)["medical"].sum()
+    assert a < b < 0      # less active, costlier workforce = larger savings
+
+
+def test_break_even_uses_the_average_path():
+    res = dict(net=np.array([[100., -300., 50.], [100., 100., -500.]]), program=np.zeros((2, 3)), drug=np.zeros((2, 3)), medical=np.zeros((2, 3)), nonmedical=np.zeros((2, 3)))
+    _, be = S.summarize(res, dict(size=10), years=(3,))
+    assert be["break_even_year"] == 3 and be["prob_saves_final"] == 1.0   # average cumulative path: 100, 0, -225

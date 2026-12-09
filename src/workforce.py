@@ -124,7 +124,8 @@ def build_meps():
     const = dict(cost_level_factor=level, cost_level_note=f"Model predictions x (1/{test:.3f}, latest test year actual/predicted) x price index 2025/2024",
                  diabetes_excess=dict(low=ex(lo), mid=ex(b), high=ex(hi), multiplier=float(np.exp(b)), note="Tweedie GLM on MEPS panels 18-28 adjusting for age, sex, BMI band; 95% bootstrap CI"),
                  plan_paid_share=float((D.w * D.private_next).sum() / (D.w * D.spend_next).sum()),   # dollar-weighted
-                 donors=int(len(D)), donor_panels=["P23", "P25", "P27"])
+                 donors=int(len(D)), donor_panels=["P23", "P25", "P27"],
+                 donors_mean_cost=float(np.average(D.cost, weights=D.w)), donors_active=float(np.average(D.active.dropna(), weights=D.w[D.active.notna()])))
     json.dump(const, open(WF / "constants.json", "w"), indent=1, default=float)
 
 
@@ -179,6 +180,7 @@ def employer(state="TX", industry="All industries", size=1000, age_mix=None, T=N
                    female=float(cells.share[cells.sex == "Female"].sum()), obese=float(cells.share[cells.bmi.isin(BMIS[2:])].sum()),
                    diabetes=float(cells.share[cells.diabetes == 1].sum()), active=S("active"), cost_per_person=S("cost"), **{f"share_{k}": v for k, v in elig.items()},
                    **{f"cost_{k}": float(np.nansum(cells.share * cells[k] * cells[f"cost_{k}"]) / v) for k, v in elig.items()})
+    summary["cost_ratio"] = summary["cost_per_person"] / T["const"]["donors_mean_cost"]
     t = T["turnover"].set_index("industry"); summary["turnover_upper"] = float(t.annual_upper.get(industry, t.annual_upper["All industries"]))
     return cells, summary
 

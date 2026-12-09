@@ -104,8 +104,9 @@ with tab2:
                      + alt.Chart(band).mark_line(color=BLUE, strokeWidth=2, point=True).encode(x="Year:O", y="p50:Q", tooltip=[alt.Tooltip("p50:Q", title="Median $", format=",.0f"),
                                                                                                           alt.Tooltip("p5:Q", format=",.0f"), alt.Tooltip("p95:Q", format=",.0f")])
                      + alt.Chart(pd.DataFrame({"y": [0]})).mark_rule(color=GRAY).encode(y="y:Q")).properties(height=260, title="Cumulative result: median and middle 90% of runs"), width="stretch")
-    st.write(f"**Break-even:** {be['share_break_even']:.0%} of runs are ever below zero within {years} years"
-             + (f"; among those, the median first year below zero is year {be['median_break_even']:.0f}." if be["median_break_even"] else "."))
+    st.write((f"**Break-even:** the average result is below zero from year {be['break_even_year']} on." if be["break_even_year"]
+              else f"**Break-even:** the average result does not break even within {years} year(s).")
+             + f" {be['prob_saves_final']:.0%} of runs end ahead of doing nothing.")
     base_v, tor = S.tornado(s, wf, ps_all, years, discount, nonmed, delay, fixed)
     st.subheader("Which assumptions change the answer most")
     st.caption(f"Each input moved to its low and high value with the others at their middle. Middle-case {years}-year result: {money(base_v)}.")
