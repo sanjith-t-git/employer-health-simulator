@@ -1,0 +1,7 @@
+area,industry,n,workers_millions,mean_age,pct_female,pct_employer_insured,pct_55_64,smallest_age_sex_cell
+US,All industries,1290253,139.24,40.03,48.67,74.6,17.11,80528
+US,Tech,39445,4.21,40.03,32.34,90.03,12.41,618
+US,Manufacturing,139336,14.57,42.3,29.54,82.53,21.42,2989
+Texas,All industries,109092,12.79,39.39,47.04,70.21,14.98,6898
+Texas,Tech,3654,0.43,39.72,32.11,88.31,11.43,64
+Texas,Manufacturing,10538,1.22,41.88,27.81,78.32,19.18,204
