@@ -38,7 +38,7 @@ Panels 23 and 24 were extended during COVID and give two more 2020-to-2021 group
 2. **BMI nonresponse is coded "-1 Inapplicable".** Counting only "refused" or "don't know" would miss most of it.
 3. **Race-specific high-cost results will be weak.** Top-5% spenders in Panel 27: Hispanic 5, Black 9, Asian 10, White 96. Adding Panel 28 gives 14, 19, 20 and 198.
 4. **Few low-income people.** Panel 27 has 67 poor and 39 near-poor. Merge the lowest three income groups.
-5. **Panel 25 is unusual.** AHRQ warns about its low response and phone interviews. Only 8% had zero spending, against 13-15% in other panels.
+5. **Panel 25 is unusual.** AHRQ warns about its low response and phone interviews. Only 8% had zero spending, against 12-15% in other panels.
 6. **No state in public MEPS.** Texas health profiles come from BRFSS; Texas-specific costs would be an assumption.
 7. **Exercise is asked around the turn of the year** (round 3), so some answers may fall early in the outcome year.
 8. **Possible double counting.** Recent MEPS spending may already include GLP-1 drugs. Step 7 must not add that cost twice.
