@@ -72,7 +72,8 @@ with tab1:
     c2.metric("Chance it saves money", f"{best.saves:.0%}")
     if .3 < best.saves < .7:
         c2.caption("Close to a coin flip: not clearly better than doing nothing.")
-    c3.metric("Employees / eligible for GLP-1", f"{wf['size']:,} / {wf['share_glp1_elig'] * wf['size']:,.0f}")
+    c3.metric("Eligible for GLP-1 coverage", f"{wf['share_glp1_elig'] * wf['size']:,.0f} / {wf['size']:,}")
+    c3.caption(f"{wf['share_glp1_elig']:.0%} of employees qualify. Eligible is not the same as using the drug.")
     df["lo_pepm"] = df.p5 / wf["size"] / (12 * years); df["hi_pepm"] = df.p95 / wf["size"] / (12 * years)
     base = alt.Chart(df).encode(y=alt.Y("Strategy:N", sort=list(df.Strategy), title=None, axis=alt.Axis(labelLimit=320)))
     chart = (base.mark_rule(strokeWidth=2, color=BLUE, opacity=.45).encode(x=alt.X("lo_pepm:Q", title=f"Extra cost per employee per month over {years} year(s) ($)"), x2="hi_pepm:Q")
