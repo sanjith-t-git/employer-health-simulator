@@ -11,7 +11,7 @@ The project uses public US survey data and published trials. It supports group-l
 2. **Wellness programs have not shown medical savings in randomized trials.** Two large trials found no significant effect on spending: -$298 a year at BJ's (95% CI -$1,201 to +$605), and -$40 a month at Illinois.
 3. **Cost is a biased stand-in for health need.** At the same predicted risk, Black employees have more chronic conditions. Black, Hispanic and lower-income employees spend less than others with the same need. Cost-based targeting would under-select them. [Report](reports/03_fairness.md)
 4. **Next-year cost is only partly predictable.** LightGBM explains 22% of the variation in later test years, and a Tweedie GLM explains 19%. BMI adds nothing once past spending and conditions are known. [Report](reports/02_cost_models.md)
-5. **GLP-1 evidence conflicts.** Trials show 12-20% weight loss and fewer heart attacks and strokes in people with heart disease. In a large insurer study, year-3 total cost was $4,490 higher for people who started a GLP-1 than for similar non-users, before drug rebates. [Evidence table](data/evidence/effect_sizes.csv)
+5. **GLP-1 evidence conflicts.** Trials show 12-21% weight loss and 20% fewer heart attacks, strokes and cardiovascular deaths in people with heart disease. In a large insurer study, year-3 total cost was $4,490 higher for people who started a GLP-1 than for similar non-users, before drug rebates. [Evidence table](data/evidence/effect_sizes.csv)
 
 ## Data
 | Source | Used for | Years |
