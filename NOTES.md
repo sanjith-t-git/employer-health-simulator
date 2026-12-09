@@ -14,7 +14,7 @@
 
 ## Rebuild
     python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-    .venv/bin/python -I src/download.py          # about 5 GB on disk
+    .venv/bin/python -I src/download.py          # about 8 GB on disk
     .venv/bin/python -I src/check_meps.py
     .venv/bin/python -I src/check_brfss_acs.py
     .venv/bin/python -I src/build_evidence.py
