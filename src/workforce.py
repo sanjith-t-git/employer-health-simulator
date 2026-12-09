@@ -84,7 +84,7 @@ def build_meps():
     Costs are the main model's predictions, rescaled so the latest test year's total is right, in 2025 dollars."""
     sys.path.insert(0, str(ROOT / "src")); import joblib, train_bmi, models as K, train as T
     D = pd.read_parquet(ROOT / "data/clean/meps_pairs.parquet"); D = D[D.pair.isin(["P23", "P25", "P27"])].reset_index(drop=True)
-    D["w"] = train_bmi.response_weights(D); D = D[D.bmi.notna()].reset_index(drop=True)
+    D["w"] = train_bmi.response_weights(D, save=False); D = D[D.bmi.notna()].reset_index(drop=True)
     B = joblib.load(ROOT / "models/main_models.joblib"); D["pred"] = B["cost"]["lightgbm"].predict(D[B["features"]])
     test = pd.read_csv(ROOT / "data/tables/model_test.csv").query("sample=='P28' and model=='lightgbm' and metric=='pred_to_actual'").value.iloc[0]
     p = pd.read_csv(ROOT / "data/reference/pce_health_price_index.csv"); idx = dict(zip(p.iloc[:, 0].str[:4].astype(int), p.iloc[:, 1]))
