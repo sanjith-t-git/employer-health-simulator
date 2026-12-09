@@ -1,0 +1,10 @@
+,0
+n,19045.0
+active,9901.0
+matched_share,1.0
+inactive_mean,7509.283415649012
+ps_min_active,0.1290751680825921
+ps_max_inactive,0.8371667393980898
+share_ps_clipped,0.0
+max_abs_smd_before,0.23390843027515734
+max_abs_smd_after,0.003990824749842331

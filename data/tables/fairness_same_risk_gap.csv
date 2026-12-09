@@ -1,0 +1,16 @@
+group,risk_band,extra_conditions_vs_white,lo,hi
+Black,Lowest 50%,0.023,-0.013,0.057
+Black,50-80%,0.268,0.184,0.349
+Black,80-95%,0.251,0.098,0.418
+Black,Top 5%,0.154,-0.127,0.463
+Black,"Same band, overall",0.224,0.116,0.337
+Hispanic,Lowest 50%,-0.012,-0.038,0.018
+Hispanic,50-80%,-0.035,-0.102,0.025
+Hispanic,80-95%,-0.045,-0.193,0.093
+Hispanic,Top 5%,0.12,-0.212,0.48
+Hispanic,"Same band, overall",0.014,-0.108,0.147
+Asian,Lowest 50%,-0.094,-0.127,-0.06
+Asian,50-80%,-0.159,-0.24,-0.063
+Asian,80-95%,-0.256,-0.492,-0.045
+Asian,Top 5%,-0.634,-1.196,0.13
+Asian,"Same band, overall",-0.35,-0.559,-0.055

@@ -1,0 +1,101 @@
+race_,risk_tenth,n,conditions,sample
+Asian,1,56.0,0.232,Test
+Asian,2,52.0,0.181,Test
+Asian,3,55.0,0.324,Test
+Asian,4,56.0,0.287,Test
+Asian,5,52.0,0.67,Test
+Asian,6,46.0,0.684,Test
+Asian,7,42.0,0.885,Test
+Asian,8,47.0,1.057,Test
+Asian,9,24.0,1.256,Test
+Asian,10,31.0,2.164,Test
+Black,1,60.0,0.083,Test
+Black,2,64.0,0.215,Test
+Black,3,62.0,0.401,Test
+Black,4,68.0,0.842,Test
+Black,5,59.0,0.86,Test
+Black,6,42.0,1.07,Test
+Black,7,56.0,1.307,Test
+Black,8,48.0,1.876,Test
+Black,9,44.0,2.387,Test
+Black,10,56.0,2.723,Test
+Hispanic,1,106.0,0.111,Test
+Hispanic,2,111.0,0.208,Test
+Hispanic,3,94.0,0.434,Test
+Hispanic,4,87.0,0.476,Test
+Hispanic,5,75.0,0.879,Test
+Hispanic,6,86.0,0.957,Test
+Hispanic,7,65.0,0.987,Test
+Hispanic,8,56.0,1.188,Test
+Hispanic,9,62.0,1.852,Test
+Hispanic,10,38.0,2.324,Test
+Other/multiple,1,19.0,0.105,Test
+Other/multiple,2,13.0,0.588,Test
+Other/multiple,3,14.0,0.692,Test
+Other/multiple,4,16.0,0.655,Test
+Other/multiple,5,19.0,1.324,Test
+Other/multiple,6,19.0,1.211,Test
+Other/multiple,7,17.0,1.064,Test
+Other/multiple,8,12.0,2.056,Test
+Other/multiple,9,15.0,1.412,Test
+Other/multiple,10,14.0,2.597,Test
+White,1,178.0,0.116,Test
+White,2,229.0,0.233,Test
+White,3,249.0,0.373,Test
+White,4,270.0,0.526,Test
+White,5,312.0,0.783,Test
+White,6,328.0,0.86,Test
+White,7,345.0,1.138,Test
+White,8,388.0,1.195,Test
+White,9,448.0,1.801,Test
+White,10,416.0,2.395,Test
+Asian,1,161.0,0.176,Train OOF
+Asian,2,167.0,0.15,Train OOF
+Asian,3,140.0,0.242,Train OOF
+Asian,4,141.0,0.459,Train OOF
+Asian,5,109.0,0.743,Train OOF
+Asian,6,100.0,0.859,Train OOF
+Asian,7,88.0,0.854,Train OOF
+Asian,8,81.0,1.092,Train OOF
+Asian,9,67.0,1.573,Train OOF
+Asian,10,32.0,2.191,Train OOF
+Black,1,186.0,0.123,Train OOF
+Black,2,212.0,0.273,Train OOF
+Black,3,195.0,0.397,Train OOF
+Black,4,181.0,0.71,Train OOF
+Black,5,186.0,0.716,Train OOF
+Black,6,186.0,1.206,Train OOF
+Black,7,186.0,1.37,Train OOF
+Black,8,142.0,1.314,Train OOF
+Black,9,152.0,1.745,Train OOF
+Black,10,181.0,2.665,Train OOF
+Hispanic,1,344.0,0.136,Train OOF
+Hispanic,2,341.0,0.287,Train OOF
+Hispanic,3,309.0,0.454,Train OOF
+Hispanic,4,284.0,0.565,Train OOF
+Hispanic,5,249.0,0.858,Train OOF
+Hispanic,6,239.0,0.842,Train OOF
+Hispanic,7,212.0,1.015,Train OOF
+Hispanic,8,194.0,1.18,Train OOF
+Hispanic,9,178.0,1.71,Train OOF
+Hispanic,10,138.0,2.428,Train OOF
+Other/multiple,1,43.0,0.203,Train OOF
+Other/multiple,2,36.0,0.249,Train OOF
+Other/multiple,3,41.0,0.323,Train OOF
+Other/multiple,4,42.0,0.877,Train OOF
+Other/multiple,5,40.0,1.03,Train OOF
+Other/multiple,6,47.0,0.765,Train OOF
+Other/multiple,7,39.0,1.173,Train OOF
+Other/multiple,8,46.0,1.495,Train OOF
+Other/multiple,9,34.0,1.946,Train OOF
+Other/multiple,10,51.0,2.909,Train OOF
+White,1,618.0,0.123,Train OOF
+White,2,640.0,0.254,Train OOF
+White,3,821.0,0.352,Train OOF
+White,4,888.0,0.529,Train OOF
+White,5,943.0,0.671,Train OOF
+White,6,958.0,0.885,Train OOF
+White,7,1044.0,1.0,Train OOF
+White,8,1070.0,1.164,Train OOF
+White,9,1186.0,1.785,Train OOF
+White,10,1261.0,2.457,Train OOF

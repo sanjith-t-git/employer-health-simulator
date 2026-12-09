@@ -1,0 +1,29 @@
+sample,group,level,n,actual_vs_need,predicted_vs_need
+Test,Age,18-34,1367,1.0,0.933
+Test,Age,35-44,1282,1.0,0.948
+Test,Age,45-54,1206,1.0,0.85
+Test,Age,55-64,1266,1.0,0.935
+Test,Sex,Female,2635,1.0,0.942
+Test,Sex,Male,2486,1.0,0.876
+Test,Race/ethnicity,Asian,461,0.979,0.916
+Test,Race/ethnicity,Black,559,0.805,0.751
+Test,Race/ethnicity,Hispanic,780,0.573,0.704
+Test,Race/ethnicity,Other/multiple,158,0.923,0.884
+Test,Race/ethnicity,White,3163,1.119,0.983
+Test,Income,200-399%,1458,0.851,0.825
+Test,Income,400%+,3180,1.098,0.986
+Test,Income,Under 200% poverty,483,0.788,0.696
+Train OOF,Age,18-34,4471,1.0,0.923
+Train OOF,Age,35-44,3493,1.0,0.952
+Train OOF,Age,45-54,3520,1.0,0.959
+Train OOF,Age,55-64,3745,1.0,0.939
+Train OOF,Sex,Female,7832,1.0,0.954
+Train OOF,Sex,Male,7397,1.0,0.928
+Train OOF,Race/ethnicity,Asian,1086,0.714,0.781
+Train OOF,Race/ethnicity,Black,1807,0.888,0.822
+Train OOF,Race/ethnicity,Hispanic,2488,0.844,0.775
+Train OOF,Race/ethnicity,Other/multiple,419,1.175,0.897
+Train OOF,Race/ethnicity,White,9429,1.06,1.006
+Train OOF,Income,200-399%,4704,0.91,0.883
+Train OOF,Income,400%+,8930,1.067,0.995
+Train OOF,Income,Under 200% poverty,1595,0.842,0.79
