@@ -147,7 +147,7 @@ def main():
     pd.Series(info).to_csv(T.TAB / "selection_info.csv")
     m = R[R.table == "adjustment steps (IPW)"]
     fig, ax = plt.subplots(figsize=(7.5, 4)); yy = np.arange(len(m))[::-1]
-    ax.errorbar(m.effect, yy, xerr=[m.effect - m.lo, m.hi - m.effect], fmt="o", color="#2a6f97", capsize=3)
+    ax.errorbar(m.effect, yy, xerr=[m.effect - m.lo, m.hi - m.effect], fmt="o", color="#257de0", capsize=3)
     ax.axvline(0, color="#999", lw=1); ax.set_yticks(yy, [s[2:] for s in m.label]); ax.set_xlabel("Next-year spending, active minus not active (2024 $)")
     ax.set_title("The exercise 'saving' shrinks as we compare like with like", loc="left", fontweight="bold", fontsize=11); ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout(); fig.savefig(T.ROOT / "reports/figures/selection_bias.png", dpi=160); plt.close(fig)

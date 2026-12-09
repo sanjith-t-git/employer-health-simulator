@@ -4,9 +4,10 @@ Which health strategy gives an employer the best value over 1, 3 and 5 years, an
 
 The project uses public US survey data and published trials. It supports group-level cost planning only. It does not judge individual employees and is not medical advice.
 
-**Status:** Steps 1-5 are done (data check, cost models, explanations, fairness, selection bias). Next come the workforce builder, the strategy simulator and a dashboard.
+**Status:** complete. Steps 1-8: data check, cost models, explanations, fairness, selection bias, workforce builder, Monte Carlo simulator and Streamlit dashboard.
 
-## Key findings so far
+## Key findings
+0. **No strategy reliably saves money within 5 years.** For a 1,000-person Texas workforce, diabetes prevention costs about $0 and wellness is a coin flip. GLP-1 coverage for higher-risk employees costs about $8 per employee per month, and for everyone eligible about $18. The biggest unknown is how many eligible people start the drug. [Report](reports/05_simulator.md)
 1. **Most of the "exercisers cost less" gap is selection.** Active employees cost $2,231 a year less; comparing similar people cuts this to $730 (95% CI $228-$1,144), and part of that may still be selection. [Report](reports/04_selection_bias.md)
 2. **Wellness programs have not shown medical savings in randomized trials.** Two large trials found no significant effect on spending: -$298 a year at BJ's (95% CI -$1,201 to +$605), and -$40 a month at Illinois.
 3. **Cost is a biased stand-in for health need.** At the same predicted risk, Black employees have more chronic conditions. Black, Hispanic and lower-income employees spend less than others with the same need. Cost-based targeting would under-select them. [Report](reports/03_fairness.md)
@@ -19,6 +20,7 @@ The project uses public US survey data and published trials. It supports group-l
 | [MEPS](https://meps.ahrq.gov/) (AHRQ) | Spending, conditions and behaviors; two-year panels | 2013-2024 |
 | [BRFSS](https://www.cdc.gov/brfss/) (CDC) | Health profiles by state, age and sex | 2023-2025 |
 | [ACS PUMS](https://www.census.gov/programs-surveys/acs/microdata.html) (Census) | Age and sex mix by industry and state | 2024 |
+| [BLS JOLTS](https://www.bls.gov/jlt/) | Employee turnover by industry | 2025 |
 | Published trials and studies | Program and drug effects; every number cited | — |
 
 Raw data (about 8 GB) is not in this repository. The scripts download it from the official sources and record checksums.
@@ -28,6 +30,7 @@ Raw data (about 8 GB) is not in this repository. The scripts download it from th
 - **Models:** baselines, Tweedie GLM, two-part model and LightGBM, plus a calibrated high-cost flag. Uncertainty uses a bootstrap that respects the survey design.
 - **Explanations:** TreeSHAP. SHAP explains predictions, not causes.
 - **Fairness:** race and income are used only for auditing. Checks cover calibration, errors and flag rates by group, and an equal-need comparison.
+- **Simulator:** synthetic workforces from Census, CDC and MEPS group tables. Monte Carlo over every uncertain input, with turnover and drug persistence tracked year by year. Sensitivity ranking of inputs.
 - **Selection bias:** stratification, regression adjustment, propensity matching, inverse probability weighting and a doubly robust estimator, with overlap and balance checks.
 
 ## How to run
@@ -46,14 +49,26 @@ sh src/fix_lightgbm_mac.sh                 # macOS only, or: brew install libomp
 .venv/bin/python -I src/explain.py         # Step 3
 .venv/bin/python -I src/fairness.py        # Step 4
 .venv/bin/python -I src/selection_bias.py  # Step 5
+.venv/bin/python -I src/workforce.py       # Step 6 (writes data/workforce/)
+.venv/bin/python -I src/run_simulations.py # Step 7
 .venv/bin/python -I -m pytest tests
 ```
 
+## Dashboard
+The dashboard needs only the files in this repository, not the raw data:
+```sh
+.venv/bin/streamlit run app/app.py
+```
+Pick a preset or build a custom workforce, compare strategies over 1-5 years, see which assumptions matter, and pin your own values.
+
+![Comparison](reports/figures/sim_compare_texas.png)
+
 ## Layout
 ```
-src/        download, checks, models, fairness, selection bias
-tests/      data rules, models, causal estimators, evidence table
-data/       tables/ (results), evidence/ (sourced effect sizes), reference/ (price index)
+app/        Streamlit dashboard
+src/        download, checks, models, fairness, selection bias, workforce, simulator
+tests/      data rules, models, causal estimators, simulator
+data/       tables/ (results), evidence/ (sourced effect sizes), workforce/ (grouped tables for the simulator), reference/ (price index)
 models/     trained models (load with joblib; only load files you trust)
 reports/    one report per step, with figures
 NOTES.md    decisions and why

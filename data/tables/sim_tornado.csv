@@ -1,0 +1,133 @@
+preset,strategy,expected_5yr,key,label,status,at_low,at_high,swing
+Young tech company,Wellness program,-46934.8,well_effect,Medical spending change per participant,sourced,-736791.4,643497.6,1380289.1
+Young tech company,Wellness program,-46934.8,well_cost,Wellness program cost per participant per year,sourced middle; range assumed,-103734.8,56265.2,160000.0
+Young tech company,Wellness program,-46934.8,plan_share,Share of medical spending the plan pays,measured middle; range assumed,-20561.3,-73308.3,52747.0
+Young tech company,Wellness program,-46934.8,well_part,Wellness program participation,sourced high; low and middle assumed,-35201.1,-65708.8,30507.6
+Young tech company,Gym subsidy,117031.4,gym_part,Gym subsidy participation,assumed,58515.7,204805.0,146289.3
+Young tech company,Gym subsidy,117031.4,gym_cost,Gym subsidy per participant per year,assumed,69031.4,213031.4,144000.0
+Young tech company,Gym subsidy,117031.4,active_effect,Medical spending change from becoming active,modeled ceiling; range assumed,90062.9,144000.0,53937.1
+Young tech company,Gym subsidy,117031.4,gym_new,Participants who become newly active,assumed,133212.6,100850.3,32362.3
+Young tech company,Gym subsidy,117031.4,plan_share,Share of medical spending the plan pays,measured middle; range assumed,119728.3,114334.6,5393.7
+Young tech company,Coaching or trainer,258874.0,coach_cost,Coaching cost per participant per year,assumed,114874.0,546874.0,432000.0
+Young tech company,Coaching or trainer,258874.0,coach_part,Coaching participation,assumed,107864.1,539320.7,431456.6
+Young tech company,Coaching or trainer,258874.0,active_effect,Medical spending change from becoming active,modeled ceiling; range assumed,229747.9,288000.0,58252.1
+Young tech company,Coaching or trainer,258874.0,coach_new,Coaching participants who become newly active,assumed,271818.9,245929.0,25889.8
+Young tech company,Coaching or trainer,258874.0,plan_share,Share of medical spending the plan pays,measured middle; range assumed,261786.6,255961.4,5825.2
+Young tech company,Diabetes prevention program,2087.7,dpp_rr,Reduction in new diabetes,sourced,4696.5,-5999.6,10696.0
+Young tech company,Diabetes prevention program,2087.7,dpp_incidence,New diabetes per year without the program,sourced high; low and middle assumed,5609.5,-3782.1,9391.7
+Young tech company,Diabetes prevention program,2087.7,dpp_cost,Program cost per enrollee (once),sourced range,-1740.0,5915.4,7655.4
+Young tech company,Diabetes prevention program,2087.7,diab_new_factor,New cases cost this share of the average case,assumed,4435.6,-2608.2,7043.7
+Young tech company,Diabetes prevention program,2087.7,dpp_enroll,Enrollment among people with prediabetes,sourced range,863.9,5383.2,4519.3
+Young tech company,GLP-1: all eligible,355144.3,glp_start,Eligible people starting a GLP-1 each year,assumed,140234.9,620316.5,480081.6
+Young tech company,GLP-1: all eligible,355144.3,glp_price,Net price per year,sourced,278756.0,415788.4,137032.4
+Young tech company,GLP-1: all eligible,355144.3,glp_persist1,Still on drug after year 1,sourced range; middle assumed,296831.6,413879.5,117047.9
+Young tech company,GLP-1: all eligible,355144.3,glp_stop_frac,Share of a year paid for people who stop,assumed,321957.1,388331.4,66374.3
+Young tech company,GLP-1: all eligible,355144.3,glp_offset,Medical spending change per person-year on drug,sourced range; middle assumed,314537.4,377970.6,63433.2
+Young tech company,GLP-1: higher-risk only,143848.6,glp_start,Eligible people starting a GLP-1 each year,assumed,56806.8,251221.6,194414.8
+Young tech company,GLP-1: higher-risk only,143848.6,glp_price,Net price per year,sourced,112606.1,168651.7,56045.6
+Young tech company,GLP-1: higher-risk only,143848.6,glp_persist1,Still on drug after year 1,sourced range; middle assumed,120411.1,167455.8,47044.7
+Young tech company,GLP-1: higher-risk only,143848.6,glp_offset,Medical spending change per person-year on drug,sourced range; middle assumed,118936.5,154588.3,35651.8
+Young tech company,GLP-1: higher-risk only,143848.6,glp_stop_frac,Share of a year paid for people who stop,assumed,130275.2,157422.0,27146.8
+Young tech company,GLP-1: lifestyle program first,288923.5,glp_start,Eligible people starting a GLP-1 each year,assumed,112363.9,515144.4,402780.4
+Young tech company,GLP-1: lifestyle program first,288923.5,lifestyle_uptake,Lifestyle-first: starters compared with direct access,assumed,209828.0,365387.5,155559.6
+Young tech company,GLP-1: lifestyle program first,288923.5,glp_price,Net price per year,sourced,230818.4,335052.8,104234.4
+Young tech company,GLP-1: lifestyle program first,288923.5,glp_persist1,Still on drug after year 1,sourced range; middle assumed,247171.3,330978.2,83806.9
+Young tech company,GLP-1: lifestyle program first,288923.5,glp_offset,Medical spending change per person-year on drug,sourced range; middle assumed,256845.0,306955.8,50110.9
+Young tech company,GLP-1: time-limited (2 years),314986.5,glp_start,Eligible people starting a GLP-1 each year,assumed,124727.3,548069.5,423342.2
+Young tech company,GLP-1: time-limited (2 years),314986.5,glp_price,Net price per year,sourced,247537.3,368533.9,120996.7
+Young tech company,GLP-1: time-limited (2 years),314986.5,glp_persist1,Still on drug after year 1,sourced range; middle assumed,268464.8,361845.2,93380.4
+Young tech company,GLP-1: time-limited (2 years),314986.5,glp_stop_frac,Share of a year paid for people who stop,assumed,281799.3,348173.6,66374.3
+Young tech company,GLP-1: time-limited (2 years),314986.5,drug_share,Share of GLP-1 price the plan pays (after copays),assumed,279470.2,332744.6,53274.4
+Young tech company,Mix: diabetes prevention + GLP-1 higher-risk,145936.2,glp_start,Eligible people starting a GLP-1 each year,assumed,58894.4,253309.2,194414.8
+Young tech company,Mix: diabetes prevention + GLP-1 higher-risk,145936.2,glp_price,Net price per year,sourced,114693.8,170739.4,56045.6
+Young tech company,Mix: diabetes prevention + GLP-1 higher-risk,145936.2,glp_persist1,Still on drug after year 1,sourced range; middle assumed,122498.8,169543.5,47044.7
+Young tech company,Mix: diabetes prevention + GLP-1 higher-risk,145936.2,glp_offset,Medical spending change per person-year on drug,sourced range; middle assumed,121024.2,156676.0,35651.8
+Young tech company,Mix: diabetes prevention + GLP-1 higher-risk,145936.2,glp_stop_frac,Share of a year paid for people who stop,assumed,132362.8,159509.6,27146.8
+Older manufacturer,Wellness program,-93869.7,well_effect,Medical spending change per participant,sourced,-1473582.9,1286995.2,2760578.1
+Older manufacturer,Wellness program,-93869.7,well_cost,Wellness program cost per participant per year,sourced middle; range assumed,-207469.7,112530.3,320000.0
+Older manufacturer,Wellness program,-93869.7,plan_share,Share of medical spending the plan pays,measured middle; range assumed,-41122.7,-146616.6,105493.9
+Older manufacturer,Wellness program,-93869.7,well_part,Wellness program participation,sourced high; low and middle assumed,-70402.2,-131417.5,61015.3
+Older manufacturer,Gym subsidy,234062.9,gym_part,Gym subsidy participation,assumed,117031.4,409610.0,292578.6
+Older manufacturer,Gym subsidy,234062.9,gym_cost,Gym subsidy per participant per year,assumed,138062.9,426062.9,288000.0
+Older manufacturer,Gym subsidy,234062.9,active_effect,Medical spending change from becoming active,modeled ceiling; range assumed,180125.8,288000.0,107874.2
+Older manufacturer,Gym subsidy,234062.9,gym_new,Participants who become newly active,assumed,266425.2,201700.6,64724.5
+Older manufacturer,Gym subsidy,234062.9,plan_share,Share of medical spending the plan pays,measured middle; range assumed,239456.6,228669.2,10787.4
+Older manufacturer,Coaching or trainer,517747.9,coach_cost,Coaching cost per participant per year,assumed,229747.9,1093747.9,864000.0
+Older manufacturer,Coaching or trainer,517747.9,coach_part,Coaching participation,assumed,215728.3,1078641.5,862913.2
+Older manufacturer,Coaching or trainer,517747.9,active_effect,Medical spending change from becoming active,modeled ceiling; range assumed,459495.8,576000.0,116504.2
+Older manufacturer,Coaching or trainer,517747.9,coach_new,Coaching participants who become newly active,assumed,543637.7,491858.1,51779.6
+Older manufacturer,Coaching or trainer,517747.9,plan_share,Share of medical spending the plan pays,measured middle; range assumed,523573.1,511922.7,11650.4
+Older manufacturer,Diabetes prevention program,3330.8,dpp_rr,Reduction in new diabetes,sourced,9851.0,-16881.8,26732.8
+Older manufacturer,Diabetes prevention program,3330.8,dpp_incidence,New diabetes per year without the program,sourced high; low and middle assumed,12133.0,-11339.6,23472.7
+Older manufacturer,Diabetes prevention program,3330.8,diab_new_factor,New cases cost this share of the average case,assumed,9198.9,-8405.6,17604.5
+Older manufacturer,Diabetes prevention program,3330.8,dpp_cost,Program cost per enrollee (once),sourced range,-5444.8,12106.4,17551.2
+Older manufacturer,Diabetes prevention program,3330.8,turnover,Employees leaving per year,measured upper bound; low and middle assumed,0.9,6188.4,6187.4
+Older manufacturer,GLP-1: all eligible,1055994.7,glp_start,Eligible people starting a GLP-1 each year,assumed,418596.7,1834565.2,1415968.6
+Older manufacturer,GLP-1: all eligible,1055994.7,glp_price,Net price per year,sourced,828660.3,1236474.0,407813.7
+Older manufacturer,GLP-1: all eligible,1055994.7,glp_persist1,Still on drug after year 1,sourced range; middle assumed,879163.6,1234107.2,354943.6
+Older manufacturer,GLP-1: all eligible,1055994.7,glp_offset,Medical spending change per person-year on drug,sourced range; middle assumed,929655.1,1127014.1,197358.9
+Older manufacturer,GLP-1: all eligible,1055994.7,glp_stop_frac,Share of a year paid for people who stop,assumed,959801.0,1152188.4,192387.4
+Older manufacturer,GLP-1: higher-risk only,458724.2,glp_start,Eligible people starting a GLP-1 each year,assumed,181859.7,796811.9,614952.3
+Older manufacturer,GLP-1: higher-risk only,458724.2,glp_price,Net price per year,sourced,358961.2,537925.4,178964.2
+Older manufacturer,GLP-1: higher-risk only,458724.2,glp_persist1,Still on drug after year 1,sourced range; middle assumed,382500.0,535500.7,153000.7
+Older manufacturer,GLP-1: higher-risk only,458724.2,glp_offset,Medical spending change per person-year on drug,sourced range; middle assumed,375560.2,494576.8,119016.6
+Older manufacturer,GLP-1: higher-risk only,458724.2,glp_stop_frac,Share of a year paid for people who stop,assumed,416510.8,500937.7,84426.9
+Older manufacturer,GLP-1: lifestyle program first,860175.0,glp_start,Eligible people starting a GLP-1 each year,assumed,335442.0,1527842.2,1192400.2
+Older manufacturer,GLP-1: lifestyle program first,860175.0,lifestyle_uptake,Lifestyle-first: starters compared with direct access,assumed,625474.2,1086466.6,460992.4
+Older manufacturer,GLP-1: lifestyle program first,860175.0,glp_price,Net price per year,sourced,686740.8,997863.2,311122.4
+Older manufacturer,GLP-1: lifestyle program first,860175.0,glp_persist1,Still on drug after year 1,sourced range; middle assumed,733367.3,987901.7,254534.4
+Older manufacturer,GLP-1: lifestyle program first,860175.0,glp_offset,Medical spending change per person-year on drug,sourced range; middle assumed,760242.8,916349.9,156107.0
+Older manufacturer,GLP-1: time-limited (2 years),925429.2,glp_start,Eligible people starting a GLP-1 each year,assumed,368099.8,1600179.3,1232079.5
+Older manufacturer,GLP-1: time-limited (2 years),925429.2,glp_price,Net price per year,sourced,727158.4,1082835.0,355676.6
+Older manufacturer,GLP-1: time-limited (2 years),925429.2,glp_persist1,Still on drug after year 1,sourced range; middle assumed,786934.3,1064927.6,277993.3
+Older manufacturer,GLP-1: time-limited (2 years),925429.2,glp_stop_frac,Share of a year paid for people who stop,assumed,829235.5,1021622.9,192387.4
+Older manufacturer,GLP-1: time-limited (2 years),925429.2,drug_share,Share of GLP-1 price the plan pays (after copays),assumed,821027.0,977630.2,156603.2
+Older manufacturer,Mix: diabetes prevention + GLP-1 higher-risk,462055.0,glp_start,Eligible people starting a GLP-1 each year,assumed,185190.5,800142.7,614952.3
+Older manufacturer,Mix: diabetes prevention + GLP-1 higher-risk,462055.0,glp_price,Net price per year,sourced,362291.9,541256.2,178964.2
+Older manufacturer,Mix: diabetes prevention + GLP-1 higher-risk,462055.0,glp_persist1,Still on drug after year 1,sourced range; middle assumed,385830.8,538831.5,153000.7
+Older manufacturer,Mix: diabetes prevention + GLP-1 higher-risk,462055.0,glp_offset,Medical spending change per person-year on drug,sourced range; middle assumed,378891.0,497907.6,119016.6
+Older manufacturer,Mix: diabetes prevention + GLP-1 higher-risk,462055.0,glp_stop_frac,Share of a year paid for people who stop,assumed,419841.5,504268.5,84426.9
+Texas mixed workforce,Wellness program,-117337.1,well_effect,Medical spending change per participant,sourced,-1841978.6,1608744.0,3450722.6
+Texas mixed workforce,Wellness program,-117337.1,well_cost,Wellness program cost per participant per year,sourced middle; range assumed,-259337.1,140662.9,400000.0
+Texas mixed workforce,Wellness program,-117337.1,plan_share,Share of medical spending the plan pays,measured middle; range assumed,-51403.4,-183270.8,131867.4
+Texas mixed workforce,Wellness program,-117337.1,well_part,Wellness program participation,sourced high; low and middle assumed,-88002.8,-164271.9,76269.1
+Texas mixed workforce,Gym subsidy,292578.6,gym_part,Gym subsidy participation,assumed,146289.3,512012.6,365723.3
+Texas mixed workforce,Gym subsidy,292578.6,gym_cost,Gym subsidy per participant per year,assumed,172578.6,532578.6,360000.0
+Texas mixed workforce,Gym subsidy,292578.6,active_effect,Medical spending change from becoming active,modeled ceiling; range assumed,225157.2,360000.0,134842.8
+Texas mixed workforce,Gym subsidy,292578.6,gym_new,Participants who become newly active,assumed,333031.4,252125.8,80905.7
+Texas mixed workforce,Gym subsidy,292578.6,plan_share,Share of medical spending the plan pays,measured middle; range assumed,299320.7,285836.5,13484.3
+Texas mixed workforce,Coaching or trainer,647184.9,coach_cost,Coaching cost per participant per year,assumed,287184.9,1367184.9,1080000.0
+Texas mixed workforce,Coaching or trainer,647184.9,coach_part,Coaching participation,assumed,269660.4,1348301.9,1078641.5
+Texas mixed workforce,Coaching or trainer,647184.9,active_effect,Medical spending change from becoming active,modeled ceiling; range assumed,574369.8,720000.0,145630.2
+Texas mixed workforce,Coaching or trainer,647184.9,coach_new,Coaching participants who become newly active,assumed,679547.2,614822.6,64724.5
+Texas mixed workforce,Coaching or trainer,647184.9,plan_share,Share of medical spending the plan pays,measured middle; range assumed,654466.4,639903.4,14563.0
+Texas mixed workforce,Diabetes prevention program,7588.8,dpp_rr,Reduction in new diabetes,sourced,13927.4,-12060.8,25988.2
+Texas mixed workforce,Diabetes prevention program,7588.8,dpp_incidence,New diabetes per year without the program,sourced high; low and middle assumed,16145.9,-6673.0,22818.9
+Texas mixed workforce,Diabetes prevention program,7588.8,dpp_cost,Program cost per enrollee (once),sourced range,-2766.1,17943.7,20709.9
+Texas mixed workforce,Diabetes prevention program,7588.8,dpp_enroll,Enrollment among people with prediabetes,sourced range,3062.8,22459.5,19396.7
+Texas mixed workforce,Diabetes prevention program,7588.8,diab_new_factor,New cases cost this share of the average case,assumed,13293.5,-3820.7,17114.2
+Texas mixed workforce,GLP-1: all eligible,1080633.7,glp_start,Eligible people starting a GLP-1 each year,assumed,424732.6,1899642.2,1474909.6
+Texas mixed workforce,GLP-1: all eligible,1080633.7,glp_price,Net price per year,sourced,848455.9,1264958.1,416502.3
+Texas mixed workforce,GLP-1: all eligible,1080633.7,glp_persist1,Still on drug after year 1,sourced range; middle assumed,907621.8,1254899.3,347277.5
+Texas mixed workforce,GLP-1: all eligible,1080633.7,glp_stop_frac,Share of a year paid for people who stop,assumed,976459.0,1184808.5,208349.5
+Texas mixed workforce,GLP-1: all eligible,1080633.7,drug_share,Share of GLP-1 price the plan pays (after copays),assumed,958377.4,1141761.9,183384.5
+Texas mixed workforce,GLP-1: higher-risk only,465137.9,glp_start,Eligible people starting a GLP-1 each year,assumed,182832.7,817577.3,634744.6
+Texas mixed workforce,GLP-1: higher-risk only,465137.9,glp_price,Net price per year,sourced,364283.4,545205.6,180922.2
+Texas mixed workforce,GLP-1: higher-risk only,465137.9,glp_persist1,Still on drug after year 1,sourced range; middle assumed,391238.8,539572.5,148333.7
+Texas mixed workforce,GLP-1: higher-risk only,465137.9,glp_offset,Medical spending change per person-year on drug,sourced range; middle assumed,389315.0,497825.7,108510.6
+Texas mixed workforce,GLP-1: higher-risk only,465137.9,glp_stop_frac,Share of a year paid for people who stop,assumed,419886.0,510389.8,90503.9
+Texas mixed workforce,GLP-1: lifestyle program first,877846.1,glp_start,Eligible people starting a GLP-1 each year,assumed,340283.6,1572315.9,1232032.3
+Texas mixed workforce,GLP-1: lifestyle program first,877846.1,lifestyle_uptake,Lifestyle-first: starters compared with direct access,assumed,636575.6,1111824.8,475249.2
+Texas mixed workforce,GLP-1: lifestyle program first,877846.1,glp_price,Net price per year,sourced,701874.2,1017548.9,315674.7
+Texas mixed workforce,GLP-1: lifestyle program first,877846.1,glp_persist1,Still on drug after year 1,sourced range; middle assumed,754200.5,1002387.6,248187.1
+Texas mixed workforce,GLP-1: lifestyle program first,877846.1,glp_offset,Medical spending change per person-year on drug,sourced range; middle assumed,786060.0,929441.8,143381.8
+Texas mixed workforce,GLP-1: time-limited (2 years),972081.2,glp_start,Eligible people starting a GLP-1 each year,assumed,382892.5,1703817.1,1320924.6
+Texas mixed workforce,GLP-1: time-limited (2 years),972081.2,glp_price,Net price per year,sourced,764067.0,1137222.3,373155.3
+Texas mixed workforce,GLP-1: time-limited (2 years),972081.2,glp_persist1,Still on drug after year 1,sourced range; middle assumed,830942.2,1114243.0,283300.8
+Texas mixed workforce,GLP-1: time-limited (2 years),972081.2,glp_stop_frac,Share of a year paid for people who stop,assumed,867906.5,1076256.0,208349.5
+Texas mixed workforce,GLP-1: time-limited (2 years),972081.2,drug_share,Share of GLP-1 price the plan pays (after copays),assumed,862548.6,1026847.6,164299.0
+Texas mixed workforce,Mix: diabetes prevention + GLP-1 higher-risk,472726.7,glp_start,Eligible people starting a GLP-1 each year,assumed,190421.5,825166.1,634744.6
+Texas mixed workforce,Mix: diabetes prevention + GLP-1 higher-risk,472726.7,glp_price,Net price per year,sourced,371872.2,552794.4,180922.2
+Texas mixed workforce,Mix: diabetes prevention + GLP-1 higher-risk,472726.7,glp_persist1,Still on drug after year 1,sourced range; middle assumed,398827.6,547161.3,148333.7
+Texas mixed workforce,Mix: diabetes prevention + GLP-1 higher-risk,472726.7,glp_offset,Medical spending change per person-year on drug,sourced range; middle assumed,396903.8,505414.5,108510.6
+Texas mixed workforce,Mix: diabetes prevention + GLP-1 higher-risk,472726.7,glp_stop_frac,Share of a year paid for people who stop,assumed,427474.8,517978.6,90503.9

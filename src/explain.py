@@ -11,7 +11,7 @@ NAMES = dict(spend_base="Last year total spending", rx_spend="Last year drug spe
              er_spend="Last year ER spending", rx_fills="Prescription fills", office_visits="Office visits", outpatient_visits="Outpatient visits", er_visits="ER visits", hospital_stays="Hospital stays",
              n_conditions="Number of conditions", self_rated_health="Self-rated health (5 = poor)", mental_health="Self-rated mental health (5 = poor)", policyholder="Holds own job's plan")
 nm = lambda c: NAMES.get(c, c.replace("_", " ").capitalize())
-BLUE, GRAY = "#2a6f97", "#8a8f94"
+BLUE, GRAY = "#257de0", "#8a8f94"
 
 
 def style(ax, t):
@@ -48,7 +48,7 @@ def main():
     fig.tight_layout(); fig.savefig(FIG / "calibration.png", dpi=160); plt.close(fig)
     from sklearn.metrics import precision_recall_curve
     fig, a = plt.subplots(figsize=(6, 4.3))
-    for m, col, l in [("lightgbm", BLUE, "LightGBM"), ("logistic", "#c7772e", "Logistic regression"), ("last_year", GRAY, "Last year's spending")]:
+    for m, col, l in [("lightgbm", BLUE, "LightGBM"), ("logistic", "#f47230", "Logistic regression"), ("last_year", GRAY, "Last year's spending")]:
         pr, rc, _ = precision_recall_curve(te.high, te[f"pred_high_{m}"], sample_weight=w); a.plot(rc, pr, color=col, label=l)
     a.axhline(np.average(te.high, weights=w), ls="--", color="#bbb", lw=1, label="Random"); a.set_xlabel("Recall"); a.set_ylabel("Precision"); a.legend(frameon=False, fontsize=9); style(a, "Finding next year's top 5%")
     fig.tight_layout(); fig.savefig(FIG / "precision_recall.png", dpi=160); plt.close(fig)

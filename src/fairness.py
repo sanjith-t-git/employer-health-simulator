@@ -102,7 +102,7 @@ def main():
     sr = pd.concat([same_risk_more_sick(te, "Test"), same_risk_more_sick(tr, "Train OOF")]); sr.round(3).to_csv(T.TAB / "fairness_same_risk.csv", index=False)
     al = pd.concat([te, tr]).reset_index(drop=True)
     al["band"] = pd.cut(al.pred_h.rank(pct=True), [0, .5, .8, .95, 1], labels=["Lowest 50%", "50-80%", "80-95%", "Top 5%"])
-    fig, ax = plt.subplots(figsize=(7, 4.2)); cols = {"White": "#2a6f97", "Black": "#c7772e", "Hispanic": "#5a9e6f", "Asian": "#8a6bb5"}
+    fig, ax = plt.subplots(figsize=(7, 4.2)); cols = {"White": "#257de0", "Black": "#f47230", "Hispanic": "#00b894", "Asian": "#6a4ce2"}
     g = al[al.race_.isin(cols)].groupby(["race_", "band"], observed=True).apply(lambda x: wmean(x.n_conditions, x.w), include_groups=False).unstack(0)
     for r, c in cols.items():
         ax.plot(range(4), g[r], "o-", color=c, label=r)

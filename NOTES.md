@@ -29,6 +29,16 @@
 - **Matching** disagrees and is noisy; reported, not used as the headline.
 - **Implied scale for the simulator:** about $61 per eligible employee per year from activity, before program costs.
 
+## Steps 6-8: workforce, simulator, dashboard (2026-12-08)
+- **Workforce:** Census mix × CDC BMI/diabetes × MEPS cell costs. Only grouped tables are saved, so the app runs without raw data and shares no person records.
+- **Costs:** rescaled by 1/0.899, the latest test year's actual/predicted ratio, which was decided as a visible step after Step 2. Moved to 2025 dollars.
+- **Plan share:** dollar-weighted private-insurer share = 80%.
+- **Turnover:** upper bound = monthly separations x 12, which counts repeat leavers; the middle is 75% of that (assumed).
+- **GLP-1 savings:** start in drug year 2 (assumed; adjustable). People who stop do not restart (assumed).
+- **No medical trend**, since it affects every option. Discounting is optional.
+- **Corrections before results:** wellness participation and GLP-1 persistence ranges did not match their sources. Added the DPP placebo rate (11.0 per 100 person-years) after reading the abstract.
+- **Headline:** nothing reliably saves within 5 years. GLP-1 uptake (assumed) is the biggest driver.
+
 ## Rebuild
     python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
     .venv/bin/python -I src/download.py          # about 8 GB on disk
@@ -42,4 +52,7 @@
     .venv/bin/python -I src/explain.py
     .venv/bin/python -I src/fairness.py
     .venv/bin/python -I src/selection_bias.py     # about 3 minutes
+    .venv/bin/python -I src/workforce.py
+    .venv/bin/python -I src/run_simulations.py
+    .venv/bin/streamlit run app/app.py
     .venv/bin/python -I -m pytest tests
