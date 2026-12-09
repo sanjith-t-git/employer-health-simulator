@@ -11,7 +11,7 @@ import models as K, train as T
 TRAIN, TEST = ["P18", "P19", "P20", "P21", "P23", "P25"], ["P27"]
 
 
-def response_weights(D):
+def response_weights(D, save=True):
     """w / P(BMI observed | base-year features, race, income), by panel. Race and income are used here to fix
     nonresponse, not to predict cost."""
     out = pd.Series(np.nan, index=D.index); ess = []
@@ -23,7 +23,8 @@ def response_weights(D):
         a = lambda c, ww, m: np.average(d[c][m], weights=ww)
         ess.append(dict(pair=p, responders=int(r.sum()), effective_n=w.sum() ** 2 / (w ** 2).sum(), spend_all=a("spend_next", d.w, slice(None)),
                         spend_responders=a("spend_next", d.w[r], r), spend_reweighted=a("spend_next", w, r)))
-    pd.DataFrame(ess).round(1).to_csv(T.TAB / "bmi_response_weights.csv", index=False)
+    if save:
+        pd.DataFrame(ess).round(1).to_csv(T.TAB / "bmi_response_weights.csv", index=False)
     return out
 
 
