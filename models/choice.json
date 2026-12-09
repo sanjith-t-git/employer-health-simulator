@@ -1,0 +1,81 @@
+{
+ "chosen_by_cv": {
+  "cost": "lightgbm",
+  "high": "lightgbm"
+ },
+ "params": {
+  "cost": {
+   "last_year": {},
+   "age_sex_mean": {},
+   "tweedie_glm": {
+    "alpha": 0.01,
+    "power": 1.5
+   },
+   "two_part": {
+    "alpha": 0.01,
+    "C": 0.01
+   },
+   "lightgbm": {
+    "n_estimators": 200,
+    "num_leaves": 7,
+    "min_child_samples": 150,
+    "power": 1.5
+   }
+  },
+  "high": {
+   "last_year": {},
+   "logistic": {
+    "C": 1
+   },
+   "lightgbm": {
+    "n_estimators": 120,
+    "num_leaves": 8,
+    "min_child_samples": 50
+   }
+  }
+ },
+ "train": [
+  "P22",
+  "P23",
+  "P24",
+  "P25",
+  "P26"
+ ],
+ "test": [
+  "P27",
+  "P28"
+ ],
+ "features": [
+  "age",
+  "female",
+  "policyholder",
+  "northeast",
+  "midwest",
+  "south",
+  "active",
+  "smoker",
+  "self_rated_health",
+  "mental_health",
+  "n_conditions",
+  "hypertension",
+  "heart",
+  "stroke",
+  "emphysema",
+  "high_cholesterol",
+  "cancer",
+  "diabetes",
+  "arthritis",
+  "asthma",
+  "spend_base",
+  "rx_spend",
+  "inpatient_spend",
+  "er_spend",
+  "office_spend",
+  "outpatient_spend",
+  "office_visits",
+  "outpatient_visits",
+  "er_visits",
+  "hospital_stays",
+  "rx_fills"
+ ]
+}

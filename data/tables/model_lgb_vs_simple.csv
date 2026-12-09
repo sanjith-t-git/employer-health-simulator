@@ -1,0 +1,13 @@
+sample,model,metric,value,lo,hi,diff_vs,diff_lo,diff_hi
+P27+P28,lightgbm,tweedie_dev,4.6075,4.2756,4.9421,tweedie_glm,-0.1568,0.0073
+P27+P28,lightgbm,r2,0.2207,0.1803,0.2712,tweedie_glm,0.0118,0.0474
+P27+P28,lightgbm,mae,7043.1835,6614.7495,7460.6634,tweedie_glm,-360.9132,-178.0327
+P27+P28,lightgbm,pred_to_actual,0.9142,0.8659,0.9745,tweedie_glm,-0.0308,-0.0041
+P27+P28,lightgbm,cost_share_top5,0.2773,0.2442,0.3102,tweedie_glm,-0.0101,0.0322
+P27+P28,lightgbm,high_pr_auc,0.3786,0.3238,0.4309,logistic,0.0006,0.0622
+P27+P28,lightgbm,high_roc_auc,0.8296,0.8033,0.8548,logistic,-0.0018,0.0137
+P27+P28,lightgbm,high_brier_skill,0.1944,0.1504,0.2325,logistic,0.0075,0.0443
+P27+P28,lightgbm,high_precision_top5,0.3944,0.3295,0.4462,logistic,-0.0287,0.0411
+P27+P28,lightgbm,high_recall_top5,0.3994,0.3516,0.4411,logistic,-0.0274,0.043
+P27+P28,lightgbm,high_mean_pred,0.0574,0.055,0.0599,logistic,0.0005,0.0027
+P27+P28,lightgbm,high_base_rate,0.0494,0.0437,0.055,logistic,0.0,0.0
