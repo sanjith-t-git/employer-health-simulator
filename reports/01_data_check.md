@@ -91,12 +91,14 @@ Wage and salary workers aged 18-64:
 - "Tech" here means software, computing infrastructure/hosting, web search/information services, and computer systems design.
 
 ## Published effect sizes
-`data/evidence/effect_sizes.csv` has 35 rows: 26 sourced, 4 needing a manual read, 5 assumptions without values. Some sourced rows have only one value, because the source gave no range.
+`data/evidence/effect_sizes.csv` holds every sourced number, plus 5 assumptions without values. Some sourced rows have only one value, because the source gave no range.
 
 | Topic | Finding | Source |
 |---|---|---|
 | Wellness | -$298 per employee per year in medical spending (95% CI -$1,201 to +$605), not significant | [BJ's trial, 3 years](https://doi.org/10.1377/hlthaff.2020.01808) |
-| Wellness | No significant effect on medical spending after two years; participants were already cheaper beforehand | [Illinois study](https://doi.org/10.1093/qje/qjz023) |
+| Wellness | -$40 per person per month after 24-30 months (95% CI about -$134 to +$54), not significant | [Illinois study](https://doi.org/10.1093/qje/qjz023), Table III |
+| **Selection bias** | Comparing participants with non-participants suggests -$137 a month. The randomized estimate is +$18, not significant | Illinois study, Table IV |
+| Diabetes prevention | -$0.20 per person per quarter (95% CI -$56 to +$56), including program cost | [YMCA program](https://doi.org/10.2337/dc18-2071), Table 2 |
 | Diabetes prevention | 58% fewer new cases (48-66%) in the trial; 27% fewer over 15 years | [DPP](https://doi.org/10.1056/NEJMoa012512), [follow-up](https://doi.org/10.1016/S2213-8587(15)00291-0) |
 | Diabetes prevention | -$4,552 over 2 years (95% CI -$13,231 to +$2,014), observational | [Real-world study](https://doi.org/10.2337/dc24-1110) |
 | GLP-1 persistence | 33% at 1 year for 2021 starters, 61% for early-2024 starters | [JMCP 2026](https://doi.org/10.18553/jmcp.2026.32.3.281) |
@@ -105,12 +107,8 @@ Wage and salary workers aged 18-64:
 
 A Novo Nordisk-funded study found the opposite on cost: $1,323 to $2,766 lower in year 2, excluding the drug. Both are in the file. The simulator should show results under each.
 
-### Manual steps
-These free articles block automated reading. Open each in a browser and save the PDF to `docs/papers/`:
-1. [Illinois study, QJE 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6756192/): effect on total medical spending, with confidence interval.
-2. [Illinois study, JAMA Internal Medicine 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7251499/): medical use results.
-3. [BJ's trial, JAMA 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6484807/): 18-month spending, with confidence interval.
-4. [YMCA diabetes program, 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6702599/): whether "$0.2 lower (95% CI $56 lower to $56 higher)" is per quarter or per year.
+### Reading note
+Four articles that block automated reading were read in a browser on request. PubMed Central draws some minus signs as images, so copied text can lose them. The Illinois spending signs were checked on screen. The Illinois intervals were computed from published standard errors.
 
 ## Recommended design for Steps 2-5
 | Part | Data | Why |
