@@ -22,6 +22,13 @@
 - **Known issue:** totals 7-9% low in test years. Rescale in the simulator.
 - **LightGBM on Mac:** run `sh src/fix_lightgbm_mac.sh` after installing.
 
+## Steps 4 and 5: fairness and selection bias (2026-12-08)
+- **Fairness:** calibration is similar across groups, but cost under-states need. At equal predicted risk, Black employees have +0.22 chronic conditions (0.12-0.34). Recommend need-based targeting for programs and cost-based prediction for budgets.
+- **Need benchmark:** spending expected from age, sex, conditions and self-rated health. Self-reported diagnoses are themselves access-dependent.
+- **Selection bias:** naive -$2,231/yr → doubly robust -$730/yr (67% smaller). Treat the remainder as a ceiling.
+- **Matching** disagrees and is noisy; reported, not used as the headline.
+- **Implied scale for the simulator:** about $61 per eligible employee per year from activity, before program costs.
+
 ## Rebuild
     python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
     .venv/bin/python -I src/download.py          # about 8 GB on disk
@@ -33,4 +40,6 @@
     .venv/bin/python -I src/train.py
     .venv/bin/python -I src/train_bmi.py
     .venv/bin/python -I src/explain.py
+    .venv/bin/python -I src/fairness.py
+    .venv/bin/python -I src/selection_bias.py     # about 3 minutes
     .venv/bin/python -I -m pytest tests

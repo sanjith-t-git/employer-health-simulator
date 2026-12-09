@@ -1,0 +1,15 @@
+table,label,effect,lo,hi,pct_of_inactive,shrink_vs_naive
+methods,Naive difference,-2230.586,-2681.502,-1765.24,-0.297,0.0
+methods,Within BMI x condition groups,-1645.226,-2087.181,-1114.436,-0.219,0.262
+methods,Regression adjustment,-739.037,-1147.369,-259.361,-0.098,0.669
+methods,Propensity matching (ATT),176.203,-1045.751,355.968,0.023,1.079
+methods,Inverse probability weighting,-789.698,-1198.31,-301.587,-0.105,0.646
+methods,Doubly robust (AIPW),-729.965,-1144.05,-227.604,-0.097,0.673
+adjustment steps (IPW),1 Nothing (naive),-2230.586,-2681.502,-1765.24,-0.297,-0.0
+adjustment steps (IPW),"2 + Age, sex, race, income, region, year",-1978.278,-2445.035,-1514.412,-0.263,0.113
+adjustment steps (IPW),"3 + BMI, smoking, chronic conditions",-1449.331,-1916.992,-932.854,-0.193,0.35
+adjustment steps (IPW),"4 + Self-rated health, last year's spending and use",-789.698,-1198.31,-301.587,-0.105,0.646
+groups,Higher risk: naive,-2145.528,-2746.344,-1517.756,-0.235,0.0
+groups,Higher risk: doubly robust,-758.709,-1325.139,-37.642,-0.083,0.646
+groups,Already healthy: naive,-1354.558,-2106.61,-556.848,-0.274,0.0
+groups,Already healthy: doubly robust,-694.431,-1283.053,18.601,-0.14,0.487
