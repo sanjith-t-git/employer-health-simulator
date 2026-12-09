@@ -68,7 +68,8 @@ with tab1:
     df = pd.DataFrame(rows).sort_values("pepm")
     best = df.iloc[0]
     c1, c2, c3 = st.columns(3)
-    c1.metric(f"Lowest average {years}-year cost", best.Strategy, money(best["mean"]), delta_color="off")
+    c1.markdown(f"<div style='font-size:.9rem'>Lowest average {years}-year cost</div><div style='font-size:1.6rem;font-weight:600;line-height:1.25'>{best.Strategy}</div>"
+                f"<div style='color:#666'>{money(best['mean'])} in total</div>", unsafe_allow_html=True)
     c2.metric("Chance it saves money", f"{best.saves:.0%}")
     if .3 < best.saves < .7:
         c2.caption("Close to a coin flip: not clearly better than doing nothing.")
@@ -84,7 +85,7 @@ with tab1:
              + alt.Chart(pd.DataFrame({"x": [0]})).mark_rule(color=GRAY).encode(x="x:Q"))
     st.altair_chart(chart.properties(height=360, title="Simulated outcomes: dot = average, line = middle 90% of runs"), width="stretch")
     show = df.assign(**{f"{years}-year average": df["mean"].map(money), "5th-95th percentile": [f"{money(a)} to {money(b)}" for a, b in zip(df.p5, df.p95)],
-                        "Per employee per month": df.pepm.map(lambda x: f"${x:,.2f}"), "Chance of saving": df.saves.map("{:.0%}".format)})
+                        "Per employee per month": df.pepm.map(lambda x: f"-${-x:,.2f}" if x < 0 else f"${x:,.2f}"), "Chance of saving": df.saves.map("{:.0%}".format)})
     st.dataframe(show[["Strategy", f"{years}-year average", "5th-95th percentile", "Per employee per month", "Chance of saving"]], hide_index=True, width="stretch")
     st.caption("Wellness program effects come from two randomized trials that found no significant savings, so its range is wide and centred near zero. "
                "Gym and coaching effects use this project's selection-bias study as a ceiling.")
@@ -96,11 +97,11 @@ with tab2:
     parts = pd.DataFrame([dict(Year=y + 1, Part=k.capitalize(), Dollars=res[k][:, y].mean()) for y in range(years) for k in ["program", "drug", "medical", "nonmedical"] if res[k].any()])
     colors = alt.Scale(domain=["Program", "Drug", "Medical", "Nonmedical"], range=[BLUE, ORANGE, AQUA, YELLOW])
     st.altair_chart(alt.Chart(parts).mark_bar(cornerRadius=3, stroke="white", strokeWidth=2).encode(
-        x=alt.X("Year:O"), y=alt.Y("sum(Dollars):Q", title="Average $ in the year (savings below 0)"), color=alt.Color("Part:N", scale=colors, title=None),
+        x=alt.X("Year:O", axis=alt.Axis(labelAngle=0)), y=alt.Y("sum(Dollars):Q", title="Average $ in the year (savings below 0)"), color=alt.Color("Part:N", scale=colors, title=None),
         tooltip=["Year", "Part", alt.Tooltip("Dollars:Q", format=",.0f")]).properties(height=300, title="Where the money goes, by year (simulated averages)"), width="stretch")
     cum = np.cumsum(res["net"], 1)
     band = pd.DataFrame(dict(Year=np.arange(1, years + 1), p5=np.percentile(cum, 5, 0), p50=np.median(cum, 0), p95=np.percentile(cum, 95, 0)))
-    st.altair_chart((alt.Chart(band).mark_area(opacity=.2, color=BLUE).encode(x="Year:O", y=alt.Y("p5:Q", title="Cumulative $"), y2="p95:Q")
+    st.altair_chart((alt.Chart(band).mark_area(opacity=.2, color=BLUE).encode(x=alt.X("Year:O", axis=alt.Axis(labelAngle=0)), y=alt.Y("p5:Q", title="Cumulative $"), y2="p95:Q")
                      + alt.Chart(band).mark_line(color=BLUE, strokeWidth=2, point=True).encode(x="Year:O", y="p50:Q", tooltip=[alt.Tooltip("p50:Q", title="Median $", format=",.0f"),
                                                                                                           alt.Tooltip("p5:Q", format=",.0f"), alt.Tooltip("p95:Q", format=",.0f")])
                      + alt.Chart(pd.DataFrame({"y": [0]})).mark_rule(color=GRAY).encode(y="y:Q")).properties(height=260, title="Cumulative result: median and middle 90% of runs"), width="stretch")
@@ -121,7 +122,7 @@ with tab3:
     d.metric("Predicted plan cost / person / yr", money(wf2["cost_per_person"] * T["const"]["plan_paid_share"]))
     g = cells.groupby(["age", "bmi"], as_index=False).people.sum()
     st.altair_chart(alt.Chart(g).mark_bar(cornerRadius=3, stroke="white", strokeWidth=2).encode(
-        x=alt.X("age:N", title="Age"), y=alt.Y("people:Q", title="Employees"), color=alt.Color("bmi:N", sort=W.BMIS, title="BMI",
+        x=alt.X("age:N", title="Age", axis=alt.Axis(labelAngle=0)), y=alt.Y("people:Q", title="Employees"), color=alt.Color("bmi:N", sort=W.BMIS, title="BMI",
         scale=alt.Scale(domain=W.BMIS, range=["#b6d5f8", "#6aabf1", "#2370cd", "#0e3d7e"])), order=alt.Order("bmi:N"),
         tooltip=["age", "bmi", alt.Tooltip("people:Q", format=",.0f")]).properties(height=280, title="Synthetic workforce by age and BMI"), width="stretch")
     st.markdown(f"""
@@ -137,7 +138,8 @@ The workforce is built from population averages; it is a plausible group, not an
 with tab4:
     st.write("Every input, its range and where it comes from. **Status:** *sourced* = read in a published study; *measured* = from public data; "
              "*modeled* = from this project's analysis; *assumed* = no source, a judgment you can change. Runs draw each input from a triangular distribution between low and high.")
-    tab = pd.DataFrame([dict(Group=p.group, Input=p.label, Low=p.low, Middle=p.mid, High=p.high, Unit=p.unit, Status=p.status, Source=p.source) for p in ps_all])
+    nice = lambda x: f"{x:,.0f}" if abs(x) >= 100 else f"{x:.3g}"
+    tab = pd.DataFrame([dict(Input=p.label, Low=nice(p.low), Middle=nice(p.mid), High=nice(p.high), Unit=p.unit, Status=p.status, Group=p.group, Source=p.source) for p in ps_all])
     st.dataframe(tab, hide_index=True, width="stretch", height=520)
     st.subheader("Pin an input")
     keys = {p.label: p for p in ps_all}; pick = st.selectbox("Input", list(keys)); p = keys[pick]
