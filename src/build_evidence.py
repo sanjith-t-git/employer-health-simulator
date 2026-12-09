@@ -15,10 +15,23 @@ add("bj_med_late", "wellness", "Medical spending, effect of participating", -165
 add("bj_rx_itt", "wellness", "Pharmacy spending, effect of offering the program", -268, 88.78, 446, "$ per employee per year", CI, bjp, "3 years", "cluster RCT", *BJ3, "sourced", "Not significant (adjusted p=0.93)")
 BJ1 = ("Song & Baicker, JAMA 2019", doi + "10.1001/jama.2019.3307", "Abstract, Results")
 add("bj_exercise", "wellness", "Self-reported regular exercise", 3.9, 8.3, 12.8, "percentage points", CI, bjp, "18 months", "cluster RCT", *BJ1, "sourced", "Self-reported; did not translate into lower spending")
-add("bj_spend_18mo", "wellness", "Medical spending at 18 months", "", "", "", "$ per employee per year", CI, bjp, "18 months", "cluster RCT", BJ1[0], BJ1[1], "Full-text spending table", "needs_manual_read", "Abstract says no significant effect but gives no estimate")
+BJT = (BJ1[0], BJ1[1], "Full text, spending and utilization table")
+add("bj_med_18mo", "wellness", "Medical spending, effect of offering the program", -1266, -425.57, 415, "$ per employee per year", CI, bjp, "18 months", "cluster RCT", *BJT, "sourced", "Not significant (adjusted p=0.95)")
+add("bj_rx_18mo", "wellness", "Pharmacy spending, effect of offering the program", -245, 179.40, 603, "$ per employee per year", CI, bjp, "18 months", "cluster RCT", *BJT, "sourced", "Not significant (adjusted p=0.99)")
 iw = "University of Illinois employees"
-add("iwws_spend", "wellness", "Total medical spending, effect of offering the program", "", "", "", "$ per person per month", CI, iw, "12 and 24+ months", "individual RCT", "Jones, Molitor & Reif, QJE 2019", doi + "10.1093/qje/qjz023", "Full-text medical spending table", "needs_manual_read", "Abstract: no significant effect; CI rules out 84% of earlier estimates on medical spending and absenteeism")
-add("iwws_health", "wellness", "Biometrics, diagnoses, medical use", "", "", "", "none reported in abstract", "", iw, "24 months", "individual RCT", "Reif et al., JAMA Intern Med 2020", doi + "10.1001/jamainternmed.2020.1321", "Abstract, Results", "needs_manual_read", "Abstract: no significant effects at 12 or 24 months")
+IW = ("Jones, Molitor & Reif, QJE 2019", doi + "10.1093/qje/qjz023")
+SE = "95% CI computed here as estimate +/- 1.96 x published SE"
+def se_ci(b, se): return round(b - 1.96 * se, 1), b, round(b + 1.96 * se, 1)
+mo = "$ per person per month"
+add("iwws_itt_y1", "wellness", "Total medical spending, effect of offering the program", *se_ci(34.9, 36.9), mo, SE, iw, "12 months", "individual RCT", *IW, "Table III, column 3", "sourced", "Not significant; with controls (10.8 without)")
+add("iwws_itt_long", "wellness", "Total medical spending, effect of offering the program", *se_ci(-39.7, 47.9), mo, SE, iw, "24-30 months", "individual RCT", *IW, "Table III, column 6", "sourced", "Not significant; with controls (-74.7 without)")
+add("iwws_random", "selection_bias", "Effect of participating, randomized estimate", *se_ci(17.7, 79.0), mo, SE, iw, "12 months", "individual RCT (IV)", *IW, "Table IV, column 1", "sourced", "No controls (52.3 with controls)")
+add("iwws_naive", "selection_bias", "Participants vs non-participants, naive estimate", *se_ci(-137.3, 68.6), mo, SE, iw, "12 months", "observational (OLS)", *IW, "Table IV, column 3", "sourced", "Biased comparison, shown as a benchmark for Step 5; never use as a program effect (-103.8 with controls)")
+add("iwws_cost", "wellness", "Program cost, first year", "", 271, "", "$ per participant", "", iw, "1 year", "RCT", *IW, "Main text", "sourced", "Equals $152 per person offered")
+add("iwws_uptake", "wellness", "Completed screening and health assessment", "", 56, "", "percent of those offered", "", iw, "first year", "RCT", *IW, "Main text", "sourced", "Among people who joined the study (39% of eligible employees), so real uptake may be lower")
+RF = ("Reif et al., JAMA Intern Med 2020", doi + "10.1001/jamainternmed.2020.1321", "Full text, medical use table")
+add("iwws_office", "wellness", "Office or outpatient visits", -.30, .08, .46, "visits per person, cumulative", CI, iw, "24 months", "individual RCT", *RF, "sourced", "Not significant")
+add("iwws_ed", "wellness", "Emergency department visits", -.10, -.02, .05, "visits per person, cumulative", CI, iw, "24 months", "individual RCT", *RF, "sourced", "Not significant")
 
 add("dpp_incidence", "diabetes_prevention", "Reduction in new diabetes, lifestyle vs placebo", 48, 58, 66, "percent", CI, "Adults at high risk, mean BMI 34", "2.8 years mean", "RCT", "DPP Research Group, NEJM 2002", doi + "10.1056/NEJMoa012512", "Abstract, Results", "sourced", "Intensive trial program; real programs are lighter")
 add("dppos_incidence", "diabetes_prevention", "Hazard ratio for diabetes, lifestyle vs placebo", .65, .73, .83, "hazard ratio", CI, "DPP participants", "15 years mean", "RCT follow-up", "DPPOS, Lancet Diabetes Endocrinol 2015", doi + "10.1016/S2213-8587(15)00291-0", "Abstract, Findings", "sourced", "Effect shrinks over time; all arms were offered lifestyle training after the trial")
@@ -27,7 +40,7 @@ NC = ("Diabetes Care 2025, real-world 2-year National DPP study", doi + "10.2337
 add("ndpp_cost_effect", "diabetes_prevention", "Direct medical cost, enrollees vs non-enrollees, net of program cost", -13231, -4552, 2014, "$ per enrollee over 2 years (2020 $)", CI, "Adults with prediabetes; 575 enrolled", "2 years", "observational, propensity weighted", *NC, "Abstract and Results text", "sourced", "CI includes zero; people chose to enroll, so selection bias may remain")
 add("ndpp_program_cost", "diabetes_prevention", "Program cost", "", 518, "", "$ per enrollee", "", "As above", "program", "observational", *NC, "Results text", "sourced", "")
 Y = ("Diabetes Care 2019, YMCA DPP as an insurance benefit", doi + "10.2337/dc18-2071")
-add("ydpp_net", "diabetes_prevention", "Net health spending, users vs matched non-users", -56, -.2, 56, "$ per person; PERIOD NOT CONFIRMED", CI, "Commercial plan members with prediabetes", "2 years", "observational, matched", *Y, "Abstract, Results", "needs_manual_read", "Do not use until the period (quarter or year) is confirmed")
+add("ydpp_net", "diabetes_prevention", "Net health spending, users vs matched non-users", -56.2, -.2, 55.9, "$ per person per quarter", CI, "Commercial plan members with prediabetes", "average over 2 years", "observational, matched", *Y, "Table 2, Year 1 and 2 overall", "sourced", "Includes program cost; multiply by 4 for a yearly figure")
 add("ydpp_uptake", "diabetes_prevention", "Uptake among people identified with prediabetes", "", 39.1, "", "percent", "", "As above", "", "observational", *Y, "Abstract, Results", "sourced", "Screening found only 9.7% of the target population")
 add("ydpp_cost", "diabetes_prevention", "Program payment", "", 212, "", "$ per user", "", "As above", "", "observational", *Y, "Abstract, Results", "sourced", "2009-2013 prices")
 

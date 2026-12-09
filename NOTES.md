@@ -9,7 +9,8 @@
 - **Conditions:** nine groups. Four heart diagnoses count once, so one illness is not counted four times.
 - **Standard errors** use strata and PSU, with the full file kept for subgroup estimates.
 - **BRFSS:** propose 2024 as the main year and 2023 for activity.
-- **Evidence:** a number is "sourced" only if it was read in the cited source. Four rows still need a manual read.
+- **Evidence:** a number is "sourced" only if it was read in the cited source. The four blocked papers were later read in a browser. Watch for minus signs lost when copying from PubMed Central.
+- **Step 5 benchmark:** in the Illinois study, the naive estimate was -$137 a month and the randomized one +$18.
 - **Go/no-go cutoffs** were our judgment, not published standards.
 
 ## Rebuild
