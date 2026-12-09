@@ -1,0 +1,10 @@
+variant,model,tweedie_dev,r2,mae,pred_to_actual,cost_share_top5
+as chosen,tweedie_glm,4.6867,0.1915,7330.138,0.9319,0.2635
+as chosen,two_part,4.7473,0.174,7389.7215,0.9198,0.2598
+as chosen,lightgbm,4.6075,0.2207,7043.1835,0.9142,0.2773
+unweighted training,tweedie_glm,4.6769,0.1919,7281.6195,0.917,0.2716
+unweighted training,two_part,4.7358,0.1734,7344.741,0.9053,0.2652
+unweighted training,lightgbm,4.5766,0.2257,7006.1523,0.9037,0.2781
+without P25,tweedie_glm,4.7062,0.1927,7241.7081,0.9061,0.2725
+without P25,two_part,4.7714,0.1729,7298.9365,0.8922,0.2634
+without P25,lightgbm,4.6585,0.2146,6972.1721,0.8884,0.2749

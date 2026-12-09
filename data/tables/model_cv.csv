@@ -1,0 +1,9 @@
+task,model,params,tweedie_dev,r2,mae,pred_to_actual,cost_share_top5,pr_auc,roc_auc,brier_skill,precision_top5,recall_top5,mean_pred,base_rate
+cost,last_year,{},27.5198,-0.1034,7528.8673,0.928,0.2059,,,,,,,
+cost,age_sex_mean,{},6.5203,0.0135,8480.7486,0.9997,0.0817,,,,,,,
+cost,tweedie_glm,"{""alpha"": 0.01, ""power"": 1.5}",4.7423,0.1282,7018.5425,0.9818,0.2391,,,,,,,
+cost,two_part,"{""alpha"": 0.01, ""C"": 0.01}",4.7664,0.1175,7038.8435,0.9699,0.2303,,,,,,,
+cost,lightgbm,"{""n_estimators"": 200, ""num_leaves"": 7, ""min_child_samples"": 150, ""power"": 1.5}",4.7089,0.1479,6697.3991,0.9428,0.2623,,,,,,,
+high,last_year,{},,,,,,0.2071,0.7783,0.0797,0.256,0.2574,0.0498,0.0498
+high,logistic,"{""C"": 1}",,,,,,0.2586,0.7975,0.1146,0.2957,0.2975,0.0498,0.0498
+high,lightgbm,"{""n_estimators"": 120, ""num_leaves"": 8, ""min_child_samples"": 50}",,,,,,0.2878,0.8015,0.1353,0.3308,0.3325,0.0498,0.0498

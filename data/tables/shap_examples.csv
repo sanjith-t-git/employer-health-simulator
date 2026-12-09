@@ -1,0 +1,16 @@
+example,predicted,feature,value,multiplies_prediction_by
+Low,1500.0,Last year total spending,0.0,0.57
+Low,1500.0,Office visits,0.0,0.86
+Low,1500.0,Prescription fills,0.0,0.86
+Low,1500.0,Female,1.0,1.14
+Low,1500.0,Last year drug spending,0.0,0.89
+Middle,4500.0,Office visits,6.0,1.12
+Middle,4500.0,Female,1.0,1.1
+Middle,4500.0,Midwest,1.0,1.1
+Middle,4500.0,Number of conditions,0.0,0.92
+Middle,4500.0,Last year drug spending,0.0,0.93
+High,30600.0,Last year total spending,16700.0,1.76
+High,30600.0,Last year drug spending,10200.0,1.39
+High,30600.0,Prescription fills,119.0,1.25
+High,30600.0,Number of conditions,4.0,1.15
+High,30600.0,Office visits,17.0,1.14
