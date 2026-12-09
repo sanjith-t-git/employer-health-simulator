@@ -61,7 +61,15 @@ The dashboard needs only the files in this repository, not the raw data:
 ```
 Pick a preset or build a custom workforce, compare strategies over 1-5 years, see which assumptions matter, and pin your own values.
 
-![Comparison](reports/figures/sim_compare_texas.png)
+**Compare strategies:** every option for one workforce, with the range of simulated outcomes
+![Compare strategies](docs/screenshots/1_compare.png)
+
+**One strategy:** where the money goes each year, and the cumulative result
+![One strategy](docs/screenshots/2_strategy.png)
+
+| Workforce | Assumptions and sources |
+|---|---|
+| ![Workforce](docs/screenshots/3_workforce.png) | ![Assumptions](docs/screenshots/4_assumptions.png) |
 
 ## Layout
 ```
@@ -76,3 +84,6 @@ NOTES.md    decisions and why
 
 ## Limits
 These are survey data, not claims. Costs use 2024 dollars and were under-predicted by 7-9% in 2023-2024. Public MEPS has no state, so Texas health profiles come from BRFSS. Causal estimates adjust only for measured factors.
+
+## License
+MIT. See [LICENSE](LICENSE). The data comes from US government public-use files. Published study results are cited with their sources in `data/evidence/effect_sizes.csv`.
