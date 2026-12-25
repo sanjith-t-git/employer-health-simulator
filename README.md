@@ -54,6 +54,17 @@ sh src/fix_lightgbm_mac.sh                 # macOS only, or: brew install libomp
 .venv/bin/python -I -m pytest tests
 ```
 
+## Website
+
+**See it live: https://sanjith-t-git.github.io/employer-health-simulator/**
+
+`web/` is an interactive version. It draws a dollar of health spending as 100 pen lines and shows how many come back in lower medical bills. Pick a program, state and industry, compare all nine programs, and change the numbers you don't believe. The simulator runs in the browser, and tests check it against the Python version.
+```sh
+.venv/bin/python src/web_export.py           # rebuild the site's data from data/workforce/
+cd web && npm install
+npm run dev                                 # or: npm run build, npm test
+```
+
 ## Dashboard
 The dashboard needs only the files in this repository, not the raw data:
 ```sh
@@ -74,6 +85,7 @@ Pick a preset or build a custom workforce, compare strategies over 1-5 years, se
 ## Layout
 ```
 app/        Streamlit dashboard
+web/        website, with tests against the Python simulator
 src/        download, checks, models, fairness, selection bias, workforce, simulator
 tests/      data rules, models, causal estimators, simulator
 data/       tables/ (results), evidence/ (sourced effect sizes), workforce/ (grouped tables for the simulator), reference/ (price index)
