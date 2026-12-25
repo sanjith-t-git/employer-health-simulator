@@ -126,7 +126,7 @@ function all() {
 const STEPS = [[2231, 'comparing everyone who exercises with everyone who doesn’t'], [1978, 'with the same age, sex, race, income, region and year'], [1449, 'and the same weight, smoking and illnesses'], [790, 'and the same self-rated health and past medical bills'], [730, 'is my best estimate, from two methods together. It could be anywhere from $228 to $1,144']];
 function setupWhy() {
   $('#why').innerHTML = `<h2>People who exercise cost less. That doesn’t mean the gym did it.</h2>
-    <p class="lead">People who exercise also tend to be healthier to begin with. Here is how much less they cost in a year, as the comparison gets fairer. Each stroke is $10.</p>
+    <p class="lead">People who exercise also tend to be healthier to begin with. I compared 19,045 working adults, and here is how much less the active ones cost in a year, as the comparison gets fairer. Each stroke is $10.</p>
     ${STEPS.map(([v, t]) => `<div class="sum"><canvas></canvas><p><b>$${v.toLocaleString('en-US')}</b> ${t}</p></div>`).join('')}
     <div class="three">
       <div><h3>Healthy people sign up</h3><p>Two thirds of the gap goes away once you compare similar people. What’s left may still be partly the same effect, so I treat it as the most that getting active could save.</p></div>
