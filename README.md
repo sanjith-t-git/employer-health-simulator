@@ -4,6 +4,10 @@ Which health strategy gives an employer the best value over 1, 3 and 5 years, an
 
 The project uses public US survey data and published trials. It supports group-level cost planning only. It does not judge individual employees and is not medical advice.
 
+**[Open the live dashboard](https://sanjith-t-git.github.io/employer-health-simulator/)**
+
+[![The live site: a dollar of health spending drawn as 100 pen lines. For a wellness program, 64 cents come back in lower medical bills and 36 do not](docs/website.png)](https://sanjith-t-git.github.io/employer-health-simulator/)
+
 **Status:** complete. Steps 1-8: data check, cost models, explanations, fairness, selection bias, workforce builder, Monte Carlo simulator, Streamlit dashboard and website.
 
 ## Key findings
